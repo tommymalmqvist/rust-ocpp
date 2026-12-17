@@ -1,0 +1,1172 @@
+{
+  "integer_types": {
+    "connectorId": "unsigned",
+    "stackLevel": "unsigned"
+  },
+  "AuthorizationData": {
+    "fields": {
+      "idTag": { "non_empty": true, "validate": true, "doc": ["Required. The identifier to which this authorization applies."] },
+      "idTagInfo": {
+        "inline_type": "IdTagInfo",
+        "doc": [
+          "Optional. (Required when UpdateType is Full) This contains information about",
+          "authorization status, expiry and parent id. For a Differential update the following",
+          "applies: If this element is present, then this entry SHALL be added or updated in the",
+          "Local Authorization List. If this element is absent, than the entry for this idtag in",
+          "the Local Authorization List SHALL be deleted."
+        ]
+      }
+    },
+    "validate": true,
+    "doc": ["Elements that constitute an entry of a Local Authorization List update."]
+  },
+  "AuthorizationStatus": {
+    "doc": ["Status in a response to an AuthorizeRequest"]
+  },
+  "AuthorizeRequest": {
+    "fields": {
+      "idTag": { "non_empty": true, "validate": true, "doc": ["Required. This contains the identifier that needs to be authorized."] }
+    },
+    "validate": true
+  },
+  "AuthorizeResponse": {
+    "fields": {
+      "idTagInfo": {
+        "inline_type": "IdTagInfo",
+        "doc": [
+          "This contains the field definition of the Authorize.conf PDU sent by the Central",
+          "System to the Charge Point in response to a Authorize.req PDU. See also Authorize"
+        ]
+      }
+    }
+  },
+  "AvailabilityStatus": {
+    "doc": ["Status returned in response to ChangeAvailabilityRequest"]
+  },
+  "AvailabilityType": {
+    "default": "Operative",
+    "doc": ["Requested availability change in ChangeAvailabilityRequest"]
+  },
+  "BootNotificationRequest": {
+    "module_doc": [
+      "# From OCPP Specification",
+      "4.2. Boot Notification",
+      "After start-up, a Charge Point SHALL send a request to the Central System with information",
+      "about its configuration (e.g. version, vendor, etc.). The Central System SHALL respond to",
+      "indicate whether it will accept the Charge Point.",
+      "",
+      "The Charge Point SHALL send a BootNotification.req PDU each time it boots or reboots. Between",
+      "the physical power-on/reboot and the successful completion of a BootNotification, where Central",
+      "System returns Accepted or Pending, the Charge Point SHALL NOT send any other request to the",
+      "Central System. This includes cached messages that are still present in the Charge Point from",
+      "before.",
+      "",
+      "When the Central System responds with a BootNotification.conf with a status Accepted, the",
+      "Charge Point will adjust the heartbeat interval in accordance with the interval from the",
+      "response PDU and it is RECOMMENDED to synchronize its internal clock with the supplied Central",
+      "System’s current time. If the Central System returns something other than Accepted, the value",
+      "of the interval field indicates the minimum wait time before sending a next BootNotification",
+      "request. If that interval value is zero, the Charge Point chooses a waiting interval on its",
+      "own, in a way that avoids flooding the Central System with requests. A Charge Point SHOULD NOT",
+      "send a BootNotification.req earlier, unless requested to do so with a TriggerMessage.req.",
+      "If the Central System returns the status Rejected, the Charge Point SHALL NOT send any OCPP",
+      "message to the Central System until the aforementioned retry interval has expired. During this",
+      "interval the Charge Point may no longer be reachable from the Central System. It MAY for",
+      "instance close its communication channel or shut down its communication hardware. Also the",
+      "Central System MAY close the communication channel, for instance to free up system resources.",
+      "While Rejected, the Charge Point SHALL NOT respond to any Central System initiated message. the",
+      "Central System SHOULD NOT initiate any.",
+      "",
+      "The Central System MAY also return a Pending registration status to indicate that it wants to",
+      "retrieve or set certain information on the Charge Point before the Central System will accept",
+      "the Charge Point. If the Central System returns the Pending status, the communication channel",
+      "SHOULD NOT be closed by either the Charge Point or the Central System. The Central System MAY",
+      "send request messages to retrieve information from the Charge Point or change its configuration.",
+      "The Charge Point SHOULD respond to these messages. The Charge Point SHALL NOT send request",
+      "messages to the Central System unless it has been instructed by the Central System to do so",
+      "with a TriggerMessage.req request.",
+      "",
+      "While in pending state, the following Central System initiated messages are not allowed:",
+      "RemoteStartTransaction.req and RemoteStopTransaction.req"
+    ],
+    "fields": {
+      "chargeBoxSerialNumber": {
+        "non_empty": true,
+        "validate": true,
+        "doc": [
+          "# From OCPP Specification",
+          "Optional. This contains a value that identifies the serial number of the Charge Box inside",
+          "the Charge Point. Deprecated, will be removed in future version"
+        ]
+      },
+      "chargePointModel": {
+        "non_empty": true,
+        "validate": true,
+        "doc": [
+          "# From OCPP Specification",
+          "Required. This contains a value that identifies the model of the ChargePoint."
+        ]
+      },
+      "chargePointSerialNumber": {
+        "non_empty": true,
+        "validate": true,
+        "doc": [
+          "# From OCPP Specification",
+          "Optional. This contains a value that identifies the serial number of the Charge Point."
+        ]
+      },
+      "chargePointVendor": {
+        "non_empty": true,
+        "validate": true,
+        "doc": [
+          "# From OCPP Specification",
+          "Required. This contains a value that identifies the vendor of the ChargePoint."
+        ]
+      },
+      "firmwareVersion": {
+        "non_empty": true,
+        "validate": true,
+        "doc": [
+          "# From OCPP Specification",
+          "Optional. This contains the firmware version of the Charge Point."
+        ]
+      },
+      "iccid": {
+        "non_empty": true,
+        "validate": true,
+        "doc": [
+          "# From OCPP Specification",
+          "Optional. This contains the ICCID of the modem’s SIM card."
+        ]
+      },
+      "imsi": {
+        "non_empty": true,
+        "validate": true,
+        "doc": [
+          "# From OCPP Specification",
+          "Optional. This contains the IMSI of the modem’s SIM card."
+        ]
+      },
+      "meterSerialNumber": {
+        "non_empty": true,
+        "validate": true,
+        "doc": [
+          "# From OCPP Specification",
+          "Optional. This contains the serial number of the main electrical meter of the Charge Point."
+        ]
+      },
+      "meterType": {
+        "non_empty": true,
+        "validate": true,
+        "doc": [
+          "# From OCPP Specification",
+          "Optional. This contains the type of the main electrical meter of the Charge Point."
+        ]
+      }
+    },
+    "validate": true
+  },
+  "BootNotificationResponse": {
+    "fields": {
+      "interval": {
+        "doc": [
+          "# From OCPP Specification",
+          "Required. When RegistrationStatus is Accepted, this contains the heartbeat interval in",
+          "seconds. If the Central System returns something other than Accepted, the value of the",
+          "interval field indicates the minimum wait time before sending a next BootNotification",
+          "request."
+        ]
+      },
+      "status": {
+        "inline_type": "RegistrationStatus",
+        "doc": [
+          "# From OCPP Specification Required. This contains whether the Charge Point has been",
+          "registered within the Central System."
+        ]
+      },
+      "currentTime": {
+        "doc": [
+          "# From OCPP Specification",
+          "Required. This contains the Central System’s current time."
+        ]
+      }
+    },
+    "validate": true
+  },
+  "CancelReservationRequest": {
+    "fields": {
+      "reservationId": { "doc": ["Required. Id of the reservation to cancel."] }
+    }
+  },
+  "CancelReservationResponse": {
+    "fields": {
+      "status": {
+        "inline_type": "CancelReservationStatus",
+        "doc": [
+          "Required. This indicates the success or failure of the cancelling of a reservation by",
+          "Central System."
+        ]
+      }
+    }
+  },
+  "CancelReservationStatus": {
+    "doc": ["Status in CancelReservationResponse"]
+  },
+  "ChangeAvailabilityRequest": {
+    "fields": {
+      "connectorId": {
+        "doc": [
+          "Required. The id of the connector for which availability needs to change. Id '0'",
+          "(zero) is used if the availability of the Charge Point and all its connectors needs",
+          "to change."
+        ]
+      },
+      "type": {
+        "inline_type": "AvailabilityType",
+        "doc": [
+          "Required. This contains the type of availability change that the Charge Point should",
+          "perform."
+        ]
+      }
+    }
+  },
+  "ChangeAvailabilityResponse": {
+    "fields": {
+      "status": {
+        "inline_type": "AvailabilityStatus",
+        "doc": [
+          "Required. This indicates whether the Charge Point is able to perform the availability",
+          "change."
+        ]
+      }
+    }
+  },
+  "ChangeConfigurationRequest": {
+    "fields": {
+      "key": { "non_empty": true, "validate": true },
+      "value": { "non_empty": true, "validate": true }
+    },
+    "validate": true,
+    "pub_use": "crate::v1_6::configuration_keys::*"
+  },
+  "ChangeConfigurationResponse": {
+    "fields": {
+      "status": { "inline_type": "ConfigurationStatus" }
+    },
+    "validate": true
+  },
+  "ChargePointErrorCode": {
+    "default": "NoError",
+    "doc": ["Charge Point status reported in StatusNotification.req."]
+  },
+  "ChargePointStatus": {
+    "doc": [
+      "Status reported in StatusNotification.req. A status can be reported for the Charge",
+      "Point main controller (connectorId = 0) or for a specific connector. Status for the",
+      "Charge Point main controller is a subset of the enumeration: Available, Unavailable",
+      "or Faulted. States considered Operative are: Available, Preparing, Charging,",
+      "SuspendedEVSE, SuspendedEV, Finishing, Reserved. States considered Inoperative are:",
+      "Unavailable, Faulted."
+    ]
+  },
+  "ChargingProfile": {
+    "fields": {
+      "chargingProfilePurpose": { "inline_type": "ChargingProfilePurposeType" },
+      "chargingProfileKind": { "inline_type": "ChargingProfileKindType" },
+      "recurrencyKind": { "inline_type": "RecurrencyKindType" },
+      "chargingSchedule": { "inline_type": "ChargingSchedule" }
+    }
+  },
+  "ChargingProfilePurposeType": {
+    "default": "TxDefaultProfile"
+  },
+  "ChargingProfileStatus": {
+    "doc": ["Status returned in response to SetChargingProfileRequest"]
+  },
+  "ChargingRateUnitType": {
+    "doc": [
+      "Unit in which a charging schedule is defined, as used in: GetCompositeSchedule.req",
+      "and ChargingSchedule"
+    ]
+  },
+  "ChargingSchedule": {
+    "fields": {
+      "chargingRateUnit": { "inline_type": "ChargingRateUnitType", "doc": ["Required. The unit of measure Limit is expressed in."] },
+      "chargingSchedulePeriod": {
+        "inline_type": "ChargingSchedulePeriod",
+        "doc": [
+          "Required. List of ChargingSchedulePeriod elements defining maximum power or current",
+          "usage over time. The startSchedule of the first ChargingSchedulePeriod SHALL always",
+          "be 0."
+        ]
+      },
+      "duration": {
+        "doc": [
+          "Optional. Duration of the charging schedule in seconds. If the duration is left",
+          "empty, the last period will continue indefinitely or until end of the transaction in",
+          "case startSchedule is absent."
+        ]
+      },
+      "startSchedule": {
+        "doc": [
+          "Optional. Starting point of an absolute schedule. If absent the schedule will be",
+          "relative to start of charging."
+        ]
+      },
+      "minChargingRate": {
+        "doc": [
+          "Optional. Minimum charging rate supported by the electric vehicle. The unit of",
+          "measure is defined by the chargingRateUnit. This parameter is intended to be used by",
+          "a local smart charging algorithm to optimize the power allocation for in the case a",
+          "charging process is inefficient at lower charging rates. Accepts at most one digit",
+          "fraction (e.g. 8.1)"
+        ]
+      }
+    },
+    "doc": [
+      "Charging schedule structure defines a list of charging periods, as used in:",
+      "GetCompositeSchedule.conf and ChargingProfile."
+    ]
+  },
+  "ChargingSchedulePeriod": {
+    "doc": [
+      "Charging schedule period structure defines a time period in a charging schedule, as",
+      "used in: ChargingSchedule."
+    ],
+    "fields": {
+      "startPeriod": {
+        "doc": [
+          "Required. Start of the period, in seconds from the start of schedule. The value of",
+          "StartPeriod also defines the stop time of the previous period."
+        ]
+      },
+      "limit": {
+        "doc": [
+          "Required. Charging rate limit during the schedule period, in the applicable",
+          "chargingRateUnit, for example in Amperes or Watts. Accepts at most one digit fraction",
+          "(e.g. 8.1)."
+        ]
+      },
+      "numberPhases": {
+        "doc": [
+          "Optional. The number of phases that can be used for charging. If a number of phases",
+          "is needed, numberPhases=3 will be assumed unless another number is given."
+        ]
+      }
+    }
+  },
+  "ClearCacheResponse": {
+    "fields": {
+      "status": { "inline_type": "ClearCacheStatus" }
+    },
+    "doc": [
+      "This contains the field definition of the ClearCache.conf PDU sent by the Charge",
+      "Point to the Central System in response to a ClearCache.req PDU. See also Clear Cache"
+    ]
+  },
+  "ClearCacheStatus": {
+    "doc": ["Status returned in response to ClearCacheRequest"]
+  },
+  "ClearChargingProfileRequest": {
+    "fields": {
+      "chargingProfilePurpose": { "inline_type": "ChargingProfilePurposeType" }
+    }
+  },
+  "ClearChargingProfileResponse": {
+    "fields": {
+      "status": {
+        "inline_type": "ClearChargingProfileStatus",
+        "doc": [
+          "This contains the field definition of the ClearChargingProfile.conf PDU sent by the",
+          "Charge Point to the Central System in response to a ClearChargingProfile.req PDU. See",
+          "also Clear Charging Profile"
+        ]
+      }
+    },
+    "validate": true
+  },
+  "ClearChargingProfileStatus": {
+    "doc": ["Status returned in response to ClearChargingProfileRequest"]
+  },
+  "DataTransferRequest": {
+    "fields": {
+      "vendorId": { "name": "vendor_string" },
+      "messageId": { "non_empty": true, "validate": true }
+    },
+    "validate": true
+  },
+  "DataTransferResponse": {
+    "fields": {
+      "status": { "inline_type": "DataTransferStatus", "doc": ["Required. This indicates the success or failure of the data transfer."] },
+      "data": { "doc": ["Optional. Data in response to request."] }
+    },
+    "validate": true
+  },
+  "DataTransferStatus": {
+    "doc": ["Status in DataTransferRequest"]
+  },
+  "DiagnosticsStatus": {
+    "doc": ["Status in DiagnosticsStatusNotificationRequest"]
+  },
+  "DiagnosticsStatusNotificationRequest": {
+    "fields": {
+      "status": { "inline_type": "DiagnosticsStatus" }
+    }
+  },
+  "FirmwareStatus": {
+    "default": "Idle",
+    "doc": ["Status of a firmware download as reported in FirmwareStatusNotificationRequest"]
+  },
+  "FirmwareStatusNotificationRequest": {
+    "fields": {
+      "status": { "inline_type": "FirmwareStatus" }
+    }
+  },
+  "GetCompositeScheduleRequest": {
+    "fields": {
+      "chargingRateUnit": { "inline_type": "ChargingRateUnitType", "doc": ["Optional. Can be used to force a power or current profile"] },
+      "connectorId": {
+        "doc": [
+          "Required. The ID of the Connector for which the schedule is requested. When",
+          "ConnectorId=0, the Charge Point will calculate the expected consumption for the grid",
+          "connection."
+        ]
+      },
+      "duration": { "doc": ["Required. Time in seconds. length of requested schedule"] }
+    },
+    "doc": [
+      "This contains the field definition of the GetCompositeSchedule.req PDU sent by the",
+      "Central System to theCharge Point. See also Get Composite Schedule"
+    ]
+  },
+  "GetCompositeScheduleResponse": {
+    "fields": {
+      "status": {
+        "inline_type": "GetCompositeScheduleStatus",
+        "doc": [
+          "Required. Status of the request. The Charge Point will indicate if it was able to",
+          "process the request"
+        ]
+      },
+      "chargingSchedule": {
+        "inline_type": "ChargingSchedule",
+        "doc": [
+          "Optional. Planned Composite Charging Schedule, the energy consumption over time.",
+          "Always relative to ScheduleStart. If status is \"Rejected\", this field may be absent."
+        ]
+      },
+      "connectorId": {
+        "doc": [
+          "Optional. The charging schedule contained in this notification applies to a",
+          "Connector."
+        ]
+      },
+      "scheduleStart": {
+        "doc": [
+          "Optional. Time. Periods contained in the charging profile are relative to this point",
+          "in time. If status is \"Rejected\", this field may be absent."
+        ]
+      }
+    },
+    "doc": [
+      "This contains the field definition of the GetCompositeSchedule.conf PDU sent by the",
+      "Charge Point to the Central System in response to a GetCompositeSchedule.req PDU. See",
+      "also Get Composite Schedule"
+    ]
+  },
+  "GetCompositeScheduleStatus": {
+    "doc": ["Status returned in response to GetCompositeScheduleRequest"]
+  },
+  "GetConfigurationRequest": {
+    "validate": true,
+    "doc": [
+      "This contains the field definition of the GetConfiguration.req PDU sent by the",
+      "Central System to the Charge Point. See also Get Configuration"
+    ],
+    "fields": {
+      "key": { "doc": ["Optional. List of keys for which the configuration value is requested."] }
+    }
+  },
+  "GetConfigurationResponse": {
+    "fields": {
+      "configurationKey": { "inline_type": "KeyValue", "doc": ["Optional. List of requested or known keys"] },
+      "unknownKey": { "doc": ["Optional. Requested keys that are unknown"] }
+    },
+    "validate": true,
+    "doc": [
+      "This contains the field definition of the GetConfiguration.conf PDU sent by Charge",
+      "Point the to the Central System in response to a GetConfiguration.req. See also Get",
+      "Configuration"
+    ]
+  },
+  "GetDiagnosticsRequest": {
+    "validate": true,
+    "doc": [
+      "This contains the field definition of the GetDiagnostics.req PDU sent by the Central",
+      "System to the Charge Point. See also Get Diagnostics"
+    ],
+    "fields": {
+      "location": {
+        "doc": [
+          "Required. This contains the location (directory) where the diagnostics file shall be",
+          "uploaded to."
+        ]
+      },
+      "retries": {
+        "doc": [
+          "Optional. This specifies how many times Charge Point must try to upload the",
+          "diagnostics before giving up. If this field is not present, it is left to Charge",
+          "Point to decide how many times it wants to retry."
+        ]
+      },
+      "retryInterval": {
+        "doc": [
+          "Optional. The interval in seconds after which a retry may be attempted. If this field",
+          "is not present, it is left to Charge Point to decide how long to wait between",
+          "attempts."
+        ]
+      },
+      "startTime": {
+        "doc": [
+          "Optional. This contains the date and time of the oldest logging information to",
+          "include in the diagnostics."
+        ]
+      },
+      "stopTime": {
+        "doc": [
+          "Optional. This contains the date and time of the latest logging information to",
+          "include in the diagnostics."
+        ]
+      }
+    }
+  },
+  "GetDiagnosticsResponse": {
+    "fields": {
+      "fileName": {
+        "non_empty": true,
+        "validate": true,
+        "doc": [
+          "Optional. This contains the name of the file with diagnostic information that will be",
+          "uploaded. This field is not present when no diagnostic information is vailable."
+        ]
+      }
+    },
+    "validate": true,
+    "doc": [
+      "This contains the field definition of the GetDiagnostics.conf PDU sent by the Charge",
+      "Point to the Central System in response to a GetDiagnosticsRequest PDU. See also Get",
+      "Diagnostics"
+    ]
+  },
+  "GetLocalListVersionRequest": {
+    "doc": [
+      "This contains the field definition of the GetLocalListVersion.req PDU sent by the",
+      "Central System to the Charge Point. See also Get Local List Version"
+    ]
+  },
+  "GetLocalListVersionResponse": {
+    "doc": [
+      "This contains the field definition of the GetDiagnostics.conf PDU sent by the Charge",
+      "Point to the Central System in response to a GetDiagnosticsRequest PDU. See also Get",
+      "Diagnostics"
+    ],
+    "fields": {
+      "listVersion": {
+        "doc": [
+          "Required. This contains the current version number of the local authorization list in",
+          "the Charge Point."
+        ]
+      }
+    }
+  },
+  "HeartbeatRequest": {
+    "module": "heart_beat",
+    "validate": true
+  },
+  "HeartbeatResponse": {
+    "module": "heart_beat",
+    "validate": true,
+    "fields": {
+      "currentTime": {
+        "doc": [
+          "# From OCPP Specification",
+          "Required. This contains the current time of the Central System."
+        ]
+      }
+    }
+  },
+  "IdTagInfo": {
+    "fields": {
+      "parentIdTag": { "non_empty": true, "validate": true, "doc": ["Optional. This contains the parent-identifier. IdToken"] },
+      "status": {
+        "inline_type": "AuthorizationStatus",
+        "doc": [
+          "Required. This contains whether the idTag has been accepted or not by the Central",
+          "System."
+        ]
+      },
+      "expiryDate": {
+        "doc": [
+          "Optional. This contains the date at which idTag should be removed from the",
+          "Authorization Cache."
+        ]
+      }
+    },
+    "validate": true,
+    "doc": [
+      "Contains status information about an identifier. It is returned in Authorize, Start",
+      "Transaction and Stop Transaction responses. If expiryDate is not given, the status",
+      "has no end date."
+    ]
+  },
+  "KeyValue": {
+    "fields": {
+      "key": { "non_empty": true, "validate": true, "doc": ["Required."] },
+      "value": { "non_empty": true, "validate": true, "doc": ["Optional. If key is known but not set, this field may be absent."] },
+      "readonly": { "doc": ["Required. False if the value can be set with the ChangeConfiguration message."] }
+    },
+    "validate": true
+  },
+  "Location": {
+    "variants": {
+      "EV": "Ev"
+    },
+    "default": "Outlet",
+    "doc": ["Allowable values of the optional \"location\" field of a value element in SampledValue."]
+  },
+  "Measurand": {
+    "default": "Energy.Active.Import.Register",
+    "variants": {
+      "RPM": "Rpm"
+    },
+    "doc": [
+      "Allowable values of the optional \"measurand\" field of a Value element, as used in",
+      "MeterValuesRequest and StopTransaction.req messages. Default value of \"measurand\" is",
+      "always \"Energy.Active.Import.Register\""
+    ]
+  },
+  "MessageTrigger": {
+    "default": "Heartbeat",
+    "doc": ["Type of request to be triggered in a TriggerMessageRequest"]
+  },
+  "MeterValue": {
+    "fields": {
+      "sampledValue": { "inline_type": "SampledValue", "doc": ["Required. One or more measured values"] },
+      "timestamp": { "doc": ["Required. Timestamp for measured value(s)."] }
+    },
+    "doc": [
+      "Collection of one or more sampled values in MeterValues.req and StopTransaction.req.",
+      "All sampled values in a MeterValue are sampled at the same point in time."
+    ]
+  },
+  "MeterValuesRequest": {
+    "fields": {
+      "connectorId": {
+        "doc": [
+          "Required. This contains a number (>0) designating a connector of the Charge Point.‘0’",
+          "(zero) is used to designate the main powermeter."
+        ]
+      },
+      "meterValue": { "inline_type": "MeterValue", "doc": ["Required. The sampled meter values with timestamps."] },
+      "transactionId": { "doc": ["Optional. The transaction to which these meter samples are related."] }
+    },
+    "doc": [
+      "This contains the field definition of the MeterValues.req PDU sent by the Charge",
+      "Point to the Central System. See also Meter Values"
+    ]
+  },
+  "MeterValuesResponse": {
+    "doc": [
+      "This contains the field definition of the MeterValues.conf PDU sent by the Central",
+      "System to the Charge Point in response to a MeterValuesRequest PDU. See also Meter",
+      "Values"
+    ]
+  },
+  "Phase": {
+    "doc": [
+      "Phase as used in SampledValue. Phase specifies how a measured value is to be",
+      "interpreted. Please note that not all values of Phase are applicable to all",
+      "Measurands."
+    ]
+  },
+  "ReadingContext": {
+    "default": "Other",
+    "doc": ["Values of the context field of a value in SampledValue."]
+  },
+  "Reason": {
+    "default": "Other",
+    "doc": ["Reason for stopping a transaction in StopTransactionRequest"]
+  },
+  "RecurrencyKindType": {
+    "doc": ["Type of recurrence of a charging profile, as used in ChargingProfile."]
+  },
+  "RegistrationStatus": {
+    "doc": [
+      "# From OCPP Specification",
+      "Result of registration in response to BootNotification.req."
+    ]
+  },
+  "RemoteStartStopStatus": {
+    "doc": ["The result of a RemoteStartTransaction.req or RemoteStopTransaction.req request."]
+  },
+  "RemoteStartTransactionRequest": {
+    "fields": {
+      "connectorId": {
+        "doc": [
+          "Optional. Number of the connector on which to start the transaction. connectorId",
+          "SHALL be > 0"
+        ]
+      },
+      "idTag": { "non_empty": true, "validate": true, "doc": ["Required. The identifier that Charge Point must use to start a transaction."] },
+      "chargingProfile": {
+        "inline_type": "ChargingProfile",
+        "doc": [
+          "Optional. Charging Profile to be used by the Charge Point for the requested",
+          "transaction. ChargingProfilePurpose MUST be set to TxProfile"
+        ]
+      }
+    },
+    "validate": true,
+    "doc": [
+      "This contains the field definitions of the RemoteStartTransactionRequest PDU sent to",
+      "Charge Point by Central System. See also Remote Start Transaction"
+    ]
+  },
+  "RemoteStartTransactionResponse": {
+    "fields": {
+      "status": { "inline_type": "RemoteStartStopStatus" }
+    },
+    "doc": [
+      "This contains the field definitions of the RemoteStartTransaction.conf PDU sent from",
+      "Charge Point to Central System. See also Remote Start Transaction"
+    ]
+  },
+  "RemoteStopTransactionRequest": {
+    "doc": [
+      "This contains the field definitions of the RemoteStopTransactionRequest PDU sent to",
+      "Charge Point by Central System. See also Remote Stop Transaction"
+    ],
+    "fields": {
+      "transactionId": { "doc": ["Required. The identifier of the transaction which Charge Point is requested to stop."] }
+    }
+  },
+  "RemoteStopTransactionResponse": {
+    "fields": {
+      "status": { "inline_type": "RemoteStartStopStatus" }
+    },
+    "doc": [
+      "This contains the field definitions of the RemoteStopTransactionResponse PDU sent",
+      "from Charge Point to Central System. See also Remote Stop Transaction"
+    ]
+  },
+  "ReservationStatus": {
+    "doc": ["Status in ReserveNowResponse"]
+  },
+  "ReserveNowRequest": {
+    "fields": {
+      "connectorId": {
+        "doc": [
+          "Required. This contains the id of the connector to be reserved. A value of 0 means",
+          "that the reservation is not for a specific connector."
+        ]
+      },
+      "idTag": { "non_empty": true, "validate": true, "doc": ["Required. The identifier for which the Charge Point has to reserve a connector."] },
+      "parentIdTag": { "non_empty": true, "validate": true, "doc": ["Optional. The parent idTag."] },
+      "expiryDate": { "doc": ["Required. This contains the date and time when the reservation ends."] },
+      "reservationId": { "doc": ["Required. Unique id for this reservation."] }
+    },
+    "validate": true,
+    "doc": [
+      "This contains the field definition of the ReserveNow.req PDU sent by the Central",
+      "System to the Charge Point. See also Reserve Now"
+    ]
+  },
+  "ReserveNowResponse": {
+    "fields": {
+      "status": { "inline_type": "ReservationStatus" }
+    },
+    "doc": [
+      "This contains the field definitions of the RemoteStopTransactionResponse PDU sent",
+      "from Charge Point to Central System. See also Remote Stop Transaction"
+    ]
+  },
+  "ResetRequest": {
+    "fields": {
+      "type": { "inline_type": "ResetRequestStatus", "doc": ["Required. This contains the type of reset that the Charge Point should perform."] }
+    },
+    "doc": [
+      "This contains the field definition of the ResetRequest PDU sent by the Central System",
+      "to the Charge Point. See also Reset"
+    ]
+  },
+  "ResetRequestStatus": {
+    "module": "reset_status",
+    "default": "Soft"
+  },
+  "ResetResponse": {
+    "fields": {
+      "status": { "inline_type": "ResetResponseStatus" }
+    },
+    "doc": [
+      "This contains the field definition of the ResetResponse PDU sent by the Charge Point",
+      "to the Central System inresponse to a ResetRequest PDU. See also Reset"
+    ]
+  },
+  "ResetResponseStatus": {
+    "module": "reset_status",
+    "doc": ["Result of ResetResponse"]
+  },
+  "ResetType": {
+    "copy_schema": "ResetRequestStatus",
+    "default": "Soft",
+    "doc": ["Type of reset requested by ResetRequest"]
+  },
+  "SampledValue": {
+    "fields": {
+      "context": { "inline_type": "ReadingContext", "doc": ["Optional. Type of detail value: start, end or sample. Default = “Sample.Periodic”"] },
+      "format": { "inline_type": "ValueFormat", "doc": ["Optional. Raw or signed data. Default = “Raw”"] },
+      "measurand": { "inline_type": "Measurand", "doc": ["Optional. Type of measurement. Default = “Energy.Active.Import.Register”"] },
+      "phase": {
+        "inline_type": "Phase",
+        "doc": [
+          "Optional. indicates how the measured value is to be interpreted. For instance between",
+          "L1 and neutral (L1-N) Please note that not all values of phase are applicable to all",
+          "Measurands. When phase is absent, the measured value is interpreted as an overall",
+          "value."
+        ]
+      },
+      "location": { "inline_type": "Location", "doc": ["Optional. Location of measurement. Default=”Outlet”"] },
+      "unit": {
+        "inline_type": "UnitOfMeasure",
+        "doc": [
+          "Optional. Unit of the value. Default = “Wh” if the (default) measurand is an “Energy”",
+          "type."
+        ]
+      },
+      "value": {
+        "doc": [
+          "Required. Value as a “Raw” (decimal) number or “SignedData”. Field Type is “string”",
+          "to allow for digitally signed data readings. Decimal numeric values are also",
+          "acceptable to allow fractional values for measurands such as Temperature and Current."
+        ]
+      }
+    },
+    "doc": [
+      "Single sampled value in MeterValues. Each value can be accompanied by optional",
+      "fields."
+    ]
+  },
+  "SendLocalListRequest": {
+    "fields": {
+      "localAuthorizationList": {
+        "inline_type": "AuthorizationData",
+        "doc": [
+          "Optional. In case of a full update this contains the list of values that form the new",
+          "local authorization list. In case of a differential update it contains the changes to",
+          "be applied to the local authorization list in the Charge Point. Maximum number of",
+          "AuthorizationData elements is available in the configuration key:",
+          "SendLocalListMaxLength"
+        ]
+      },
+      "updateType": { "inline_type": "UpdateType", "doc": ["Required. This contains the type of update (full or differential) of this request."] },
+      "listVersion": {
+        "doc": [
+          "Required. In case of a full update this is the version number of the full list. In",
+          "case of a differential update it is the version number of the list after the update",
+          "has been applied."
+        ]
+      }
+    },
+    "doc": [
+      "This contains the field definition of the SendLocalListRequest PDU sent by the",
+      "Central System to the Charge Point. If no (empty) local_authorization_list is given",
+      "and the updateType is Full, all identifications are removed from the list. Requesting",
+      "a Differential update without (empty) local_authorization_list will have no effect on",
+      "the list. All idTags in the local_authorization_list MUST be unique, no duplicate",
+      "values are allowed. See also Send Local List"
+    ]
+  },
+  "SendLocalListResponse": {
+    "fields": {
+      "status": { "inline_type": "UpdateStatus" }
+    },
+    "doc": [
+      "This contains the field definition of the ResetResponse PDU sent by the Charge Point",
+      "to the Central System inresponse to a ResetRequest PDU. See also Reset"
+    ]
+  },
+  "SetChargingProfileRequest": {
+    "fields": {
+      "csChargingProfiles": { "inline_type": "ChargingProfile", "doc": ["Required. The charging profile to be set at the Charge Point."] },
+      "connectorId": {
+        "doc": [
+          "Required. The connector to which the charging profile applies. If connectorId = 0,",
+          "the message contains an overall limit for the Charge Point."
+        ]
+      }
+    },
+    "doc": [
+      "This contains the field definition of the SendLocalListRequest PDU sent by the",
+      "Central System to the Charge Point. If no (empty) local_authorization_list is given",
+      "and the updateType is Full, all identifications are removed from the list. Requesting",
+      "a Differential update without (empty) local_authorization_list will have no effect on",
+      "the list. All idTags in the local_authorization_list MUST be unique, no duplicate",
+      "values are allowed. See also Send Local List"
+    ]
+  },
+  "SetChargingProfileResponse": {
+    "fields": {
+      "status": { "inline_type": "ChargingProfileStatus" }
+    },
+    "doc": [
+      "This contains the field definition of the ResetResponse PDU sent by the Charge Point",
+      "to the Central System inresponse to a ResetRequest PDU. See also Reset"
+    ]
+  },
+  "StartTransactionRequest": {
+    "fields": {
+      "connectorId": { "doc": ["Required. This identifies which connector of the Charge Point is used."] },
+      "idTag": { "non_empty": true, "validate": true, "doc": ["Required. This contains the identifier for which a transaction has to be started."] },
+      "meterStart": {
+        "doc": [
+          "Required. This contains the meter value in Wh for the connector at start of the",
+          "transaction."
+        ]
+      },
+      "reservationId": {
+        "doc": [
+          "Optional. This contains the id of the reservation that terminates as a result of this",
+          "transaction."
+        ]
+      },
+      "timestamp": { "doc": ["Required. This contains the date and time on which the transaction is started."] }
+    },
+    "validate": true,
+    "doc": [
+      "This section contains the field definition of the StartTransaction.req PDU sent by",
+      "the Charge Point to the Central System. See also Start Transaction"
+    ]
+  },
+  "StartTransactionResponse": {
+    "fields": {
+      "idTagInfo": { "inline_type": "IdTagInfo", "doc": ["Required. This contains information about authorization status, expiry and parent id"] },
+      "transactionId": { "doc": ["Required. This contains the transaction id supplied by the Central System."] }
+    },
+    "doc": [
+      "This contains the field definition of the StartTransaction.conf PDU sent by the",
+      "Central System to the Charge Point in response to a StartTransaction.req PDU. See",
+      "also Start Transaction"
+    ]
+  },
+  "StatusNotificationRequest": {
+    "fields": {
+      "connectorId": {
+        "doc": [
+          "Required. The id of the connector for which the status is reported. Id '0' (zero) is",
+          "used if the status is for the Charge Point main controller."
+        ]
+      },
+      "errorCode": { "inline_type": "ChargePointErrorCode", "doc": ["Required. This contains the error code reported by the Charge Point."] },
+      "info": { "non_empty": true, "validate": true, "doc": ["Optional. Additional free format information related to the error."] },
+      "status": { "inline_type": "ChargePointStatus", "doc": ["Required. This contains the current status of the Charge Point."] },
+      "vendorId": { "non_empty": true, "validate": true, "doc": ["Optional. This identifies the vendor-specific implementation."] },
+      "vendorErrorCode": { "non_empty": true, "validate": true, "doc": ["Optional. This contains the vendor-specific error code."] },
+      "timestamp": {
+        "doc": [
+          "Optional. The time for which the status is reported. If absent time of receipt of the",
+          "message will be assumed."
+        ]
+      }
+    },
+    "validate": true,
+    "doc": [
+      "This contains the field definition of the StatusNotification.req PDU sent by the",
+      "Charge Point to the Central System. See also Status Notification"
+    ]
+  },
+  "StatusNotificationResponse": {
+    "doc": [
+      "This contains the field definition of the StartTransaction.conf PDU sent by the",
+      "Central System to the Charge Point in response to a StartTransaction.req PDU. See",
+      "also Start Transaction"
+    ]
+  },
+  "StopTransactionRequest": {
+    "fields": {
+      "idTag": { "non_empty": true, "validate": true, "doc": ["Required."] },
+      "reason": {
+        "inline_type": "Reason",
+        "doc": [
+          "Optional. This contains the reason why the transaction was stopped. MAY only be",
+          "omitted when the Reason is \"Local\"."
+        ]
+      },
+      "transactionData": { "inline_type": "MeterValue", "doc": ["Optional. This contains transaction usage details relevant for billing purposes."] },
+      "meterStop": { "doc": ["Optional. Only filled in when request applies to a specific connector."] },
+      "timestamp": { "doc": ["Required. This contains the date and time on which the transaction is stopped."] },
+      "transactionId": {
+        "doc": [
+          "Required. This contains the transaction-id as received by the",
+          "StartTransactionResponse"
+        ]
+      }
+    },
+    "validate": true,
+    "doc": [
+      "This contains the field definition of the StopTransaction.req PDU sent by the Charge",
+      "Point to the Central System. See also Stop Transaction"
+    ]
+  },
+  "StopTransactionResponse": {
+    "fields": {
+      "idTagInfo": {
+        "inline_type": "IdTagInfo",
+        "doc": [
+          "Optional. This contains information about authorization status, expiry and parent id.",
+          "It is optional, because a transaction may have been stopped without an identifier."
+        ]
+      }
+    },
+    "doc": [
+      "This contains the field definition of the TriggerMessage.req PDU sent by the Central",
+      "System to the Charge Point. See also Trigger Message"
+    ]
+  },
+  "TriggerMessageRequest": {
+    "fields": {
+      "requestedMessage": { "inline_type": "MessageTrigger", "doc": ["Required."] },
+      "connectorId": { "doc": ["Optional. Only filled in when request applies to a specific connector."] }
+    },
+    "doc": [
+      "This contains the field definition of the TriggerMessage.req PDU sent by the Central",
+      "System to the Charge Point. See also Trigger Message"
+    ]
+  },
+  "TriggerMessageResponse": {
+    "fields": {
+      "status": {
+        "inline_type": "TriggerMessageStatus",
+        "doc": [
+          "Required. Indicates whether the Charge Point will send the requested notification or",
+          "not."
+        ]
+      }
+    },
+    "doc": [
+      "This contains the field definition of the TriggerMessage.req PDU sent by the Central",
+      "System to the Charge Point. See also Trigger Message"
+    ]
+  },
+  "TriggerMessageStatus": {
+    "doc": ["Status in TriggerMessageResponse"]
+  },
+  "UnitOfMeasure": {
+    "variants": {
+      "kW": "Kw",
+      "VA": "Va",
+      "kVA": "Kva"
+    },
+    "variant_aliases": {
+      "Celsius": "Celcius"
+    },
+    "doc": ["Unit of a meter sample. `Celcius` is accepted as a legacy spelling of `Celsius`."]
+  },
+  "UnlockConnectorRequest": {
+    "module_doc": [
+      "# From OCPP Specification",
+      "Central System can request a Charge Point to unlock a connector. To do so, the Central System",
+      "SHALL send an UnlockConnector.req PDU.",
+      "",
+      "The purpose of this message: Help EV drivers that have problems unplugging their cable from the",
+      "Charge Point in case of malfunction of the Connector cable retention. When a EV driver calls",
+      "the CPO help-desk, an operator could manually trigger the sending of an UnlockConnector.req to",
+      "the Charge Point, forcing a new attempt to unlock the connector. Hopefully this time the",
+      "connector unlocks and the EV driver can unplug the cable and drive away.",
+      "",
+      "The UnlockConnector.req SHOULD NOT be used to remotely stop a running transaction, use the",
+      "Remote Stop Transaction instead.",
+      "",
+      "Upon receipt of an UnlockConnector.req PDU, the Charge Point SHALL respond with a",
+      "UnlockConnector.conf PDU. The response PDU SHALL indicate whether the Charge Point was able to",
+      "unlock its connector.",
+      "If there was a transaction in progress on the specific connector, then Charge Point SHALL",
+      "finish the transaction first as described in Stop Transaction.",
+      "",
+      "UnlockConnector.req is intented only for unlocking the cable retention lock on the Connector,",
+      "not for unlocking a connector access door."
+    ],
+    "fields": {
+      "connectorId": {
+        "doc": [
+          "# From OCPP Specification",
+          "Required. This contains the identifier of the connector to be unlocked."
+        ]
+      }
+    },
+    "validate": true
+  },
+  "UnlockConnectorResponse": {
+    "fields": {
+      "status": {
+        "inline_type": "UnlockStatus",
+        "doc": [
+          "# From OCPP Specification",
+          "Required. This indicates whether the Charge Point has unlocked the connector."
+        ]
+      }
+    },
+    "validate": true
+  },
+  "UpdateFirmwareRequest": {
+    "validate": true,
+    "doc": [
+      "This contains the field definition of the UpdateFirmware.req PDU sent by the Central",
+      "System to the Charge Point. See also Update Firmware"
+    ],
+    "fields": {
+      "location": {
+        "doc": [
+          "Required. This contains a string containing a URI pointing to a location from which",
+          "to retrieve the firmware."
+        ]
+      },
+      "retries": {
+        "doc": [
+          "Optional. This specifies how many times Charge Point must try to download the",
+          "firmware before giving up. If this field is not present, it is left to Charge Point",
+          "to decide how many times it wants to retry."
+        ]
+      },
+      "retrieveDate": {
+        "doc": [
+          "Required. This contains the date and time after which the Charge Point is allowed to",
+          "retrieve the (new) firmware."
+        ]
+      },
+      "retryInterval": {
+        "doc": [
+          "Optional. The interval in seconds after which a retry may be attempted. If this field",
+          "is not present, it is left to Charge Point to decide how long to wait between",
+          "attempts."
+        ]
+      }
+    }
+  },
+  "UpdateFirmwareResponse": {
+    "doc": [
+      "This contains the field definition of the UpdateFirmware.conf PDU sent by the Charge",
+      "Point to the Central System in response to a UpdateFirmware.req PDU. See also Update",
+      "Firmware"
+    ]
+  },
+  "UpdateStatus": {
+    "doc": ["Type of update for a SendLocalListRequest"]
+  },
+  "UpdateType": {
+    "default": "Full",
+    "doc": ["Type of update for a SendLocalListRequest"]
+  },
+  "ValueFormat": {
+    "doc": ["Format that specifies how the value element in SampledValue is to be interpreted."]
+  }
+}

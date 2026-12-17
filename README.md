@@ -7,14 +7,62 @@
 The `rust-ocpp` libs implements the Open Charge Point Protocol
 used in charging stations. You can read more on the official [Open Charge Alliance](https://www.openchargealliance.org/) website.
 
-OCPP versions v1.6 and v2.0.1 are implemented and validated using the official json schemas from Open Charge Alliance. Work has begun on
-providing support for v2.1 (WIP). For official and up-to-date documentation please visit https://openchargealliance.org/download-ocpp/.
+OCPP 1.6, 2.0.1, and 2.1 types are generated and validated using the official JSON
+schemas from Open Charge Alliance. For the protocol documentation, see
+https://openchargealliance.org/download-ocpp/.
 
-You can find the tests in `schema_validation.rs` for all supported versions.
+You can find the schema tests for all supported versions in `src/tests/schema_validation`.
 
 ## repo structure
 
 `src/` : library files for v1.6, v2.0.1, and v2.1
+
+### Regenerating OCPP types
+
+Run `cargo run` with `rustfmt` installed to generate the messages and types in
+`src/v1_6`, `src/v2_0_1`, and `src/v2_1` from `src/schemas`. Run
+`cargo run -- --check` to check that the generated files are up to date without
+rewriting them.
+
+Edit the schemas or the compatibility overlays (`src/gen/v1_6.json` for 1.6 and
+`src/gen/v2_x.json` for both 2.x versions), not the generated Rust. The 2.x
+versions use the same override rules wherever the targeted type or member exists,
+and take constraints from their respective schemas. The overlays preserve historical
+Rust names, defaults the schemas don't specify, and validation entry points.
+The 1.6 overlay also names inline schemas so they map to the existing shared
+types. Members are emitted in schema order. The helpers and 1.6 configuration
+keys remain hand-written.
+
+Schema integers default to `i32`, or to an unsigned type if the schema declares
+`minimum: 0`. The overlays' `integer_types` maps contain protocol exceptions.
+Use a JSON field name (for example, `severity`) or a more specific `Type.field`
+key (for example, `EVSEType.id`), which takes precedence. A rule can specify
+`i8`, `u8`, or `unsigned`. Unsigned inference selects `u8` if the schema maximum
+is at most 255, or `u32` otherwise. Rules also apply to integer array elements.
+Generation rejects rules that match no schema field or conflict with explicit bounds.
+
+The overlays can supply `doc` arrays for types and fields where schema descriptions
+omit useful context, or `module_doc` arrays for generated modules. Set `module_doc`
+on one declaration per module (usually the request for a message module). Use an
+empty string for a paragraph break. The 1.6 and 2.0.1
+schema-derived comments wrap at 85 characters of prose. The overlays can also opt
+fields into validation and supplement schema bounds with `identifier_string` or
+`non_empty` rules. Incorrect legacy bounds on 1.6 connector IDs, data-transfer
+payloads, and configuration key-list sizes are not carried forward.
+
+Rustdoc for declarations unique to OCPP 2.1 cites the message, datatype, and
+enumeration sections of the [OCPP 2.1 Edition 2 Part 2 specification][ocpp-21].
+These section numbers are relative to the specification's “Messages, Datatypes
+& Enumerations” chapter.
+
+[ocpp-21]: https://openchargealliance.org/download-ocpp/
+
+The 2.0.1 generator omits `customData` to preserve its legacy structs. OCPP 2.1
+includes vendor extension data and follows the 2.0.1 module conventions, not
+the old 2.1 API. Enable it with the `v2_1` feature.
+
+OCPP 2.0.1 and 2.1 share an RFC 3339 codec that emits whole seconds in UTC,
+as recommended by OCPP. Fractional seconds are still accepted on input.
 
 ## How to Use
 
@@ -31,7 +79,7 @@ To use a specific version, specify it with a feature flag:
 [dependencies]
 rust-ocpp = { version = "2.0", features = ["v1_6"] }  # For OCPP 1.6
 rust-ocpp = { version = "2.0", features = ["v2_0_1"] }  # For OCPP 2.0.1
-rust-ocpp = { version = "2.0", features = ["wip_v2_1"] }  # For OCPP 2.1 (WIP)
+rust-ocpp = { version = "2.0", features = ["v2_1"] }  # For OCPP 2.1
 ```
 
 You can also use multiple versions:
@@ -94,12 +142,10 @@ Once you have Rust and Cargo installed, you can build the library using the foll
    cargo build --features v2_0_1
    ```
 
-   To build `wip_v2_1`:
-
-   > Note that 2.1 support remains a work in progress at this stage.
+   To build `v2_1`:
 
    ```bash
-   cargo build --features wip_v2_1
+   cargo build --features v2_1
    ```
 
 6. (Optional) Build for release:
@@ -138,7 +184,7 @@ To run the tests for a specific version, use the appropriate feature flag:
 ```bash
 cargo test --features v1_6      # For OCPP 1.6 tests
 cargo test --features v2_0_1    # For OCPP 2.0.1 tests
-cargo test --features wip_v2_1 # For OCPP 2.1 tests
+cargo test --features v2_1      # For OCPP 2.1 tests
 ```
 
 To run all tests for all versions:
