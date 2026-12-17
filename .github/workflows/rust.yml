@@ -4,10 +4,14 @@ on:
   push:
     paths:
       - "**.rs"
+      - "src/gen/*.json"
+      - "src/schemas/**"
     branches: [main]
   pull_request:
     paths:
       - "**.rs"
+      - "src/gen/*.json"
+      - "src/schemas/**"
     branches: [main]
   workflow_dispatch: {}
 
@@ -28,12 +32,14 @@ jobs:
         run: rustup component add llvm-tools-preview
       - name: Format check
         run: cargo fmt -- --check
+      - name: Check generated OCPP types
+        run: cargo run -- --check
       - name: Lint
-        run: cargo clippy --tests --features="v1_6,v2_0_1" -- -D warnings
+        run: cargo clippy --tests --all-features -- -D warnings
       - name: Build
-        run: cargo build --features="v1_6,v2_0_1"
+        run: cargo build --all-features
       - name: Run tests
-        run: LLVM_PROFILE_FILE="your_name-%p-%m.profraw" cargo test --features="v1_6,v2_0_1"
+        run: LLVM_PROFILE_FILE="your_name-%p-%m.profraw" cargo test --all-features
       - name: Generate lcov.info for Code coverage
         run: ./grcov . --binary-path ./target/debug/ -s . -t lcov --branch --ignore-not-existing --ignore "/*" -o lcov.info
       - name: Codecov

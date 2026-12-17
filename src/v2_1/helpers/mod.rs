@@ -2,4 +2,4 @@
 pub mod validator;
 
 /// serializers
-pub mod datetime_rfc3339;
+pub use crate::serde_helpers::datetime_rfc3339;

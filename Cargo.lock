@@ -1556,6 +1556,7 @@ name = "rust-ocpp"
 version = "3.0.4"
 dependencies = [
  "chrono",
+ "heck",
  "jsonschema",
  "lazy_static",
  "mockall",

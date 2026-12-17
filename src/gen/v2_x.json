@@ -1,0 +1,5387 @@
+{
+  "integer_types": {
+    "amountMultiplier": "i8",
+    "connectorId": "unsigned",
+    "evseId": "unsigned",
+    "evseIds": "unsigned",
+    "severity": "u8",
+    "stackLevel": "unsigned",
+    "EVSEType.id": "unsigned"
+  },
+  "ACChargingParametersType": {
+    "module_doc": ["EV AC charging parameters"],
+    "doc": [
+      "EV AC charging parameters",
+      "",
+      "ACChargingParametersType is used by:",
+      "[ChargingNeedsType](`crate::v2_0_1::datatypes::charging_needs_type::ChargingNeedsType`)"
+    ]
+  },
+    "AFRRSignalRequest": {
+      "module_doc": [
+        "Delivers a grid balancing signal that selects a power target from the active",
+        "schedule.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.2."
+      ],
+      "doc": [
+        "Applies an automatic frequency restoration reserve (aFRR) signal at the given time.",
+        "The station uses the signal to look up a power target in the active schedule's",
+        "signal-to-watt curve.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.2."
+      ],
+      "fields": {
+        "timestamp": {
+          "doc": ["Time when the grid balancing signal takes effect."]
+        },
+        "signal": {
+          "doc": ["Signal value used to select a point on the active signal-to-watt curve."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "AFRRSignalResponse": {
+      "doc": [
+        "Reports whether the station accepted the signal for the scheduled time.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.2."
+      ],
+      "fields": {
+        "status": {
+          "doc": ["Outcome of the requested operation."]
+        },
+        "statusInfo": {
+          "doc": ["Additional details explaining the status."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "APNAuthenticationEnumType": {
+    "default": "AUTO"
+  },
+  "APNType": {
+    "module_doc": ["Collection of configuration data needed to make a data-connection over a cellular network"],
+    "fields": {
+      "apn": {
+        "validate": true
+      },
+      "apnUserName": {
+        "validate": true
+      },
+      "apnPassword": {
+        "validate": true
+      },
+      "preferredNetwork": {
+        "validate": true
+      },
+      "apnAuthentication": {
+        "doc": ["Authentication method."]
+      }
+    }
+  },
+    "AbsolutePriceScheduleType": {
+      "module_doc": [
+        "Prices, fees, and taxes for a schedule anchored to an absolute time.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.1."
+      ],
+      "doc": [
+        "Prices, fees, and taxes for a schedule anchored to an absolute time.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.1."
+      ],
+      "fields": {
+        "timeAnchor": {
+          "doc": ["Absolute time from which the schedule's intervals are measured."]
+        },
+        "priceScheduleID": {
+          "doc": ["Identifier of the absolute price schedule."]
+        },
+        "priceScheduleDescription": {
+          "doc": ["Human-readable explanation of the price schedule."]
+        },
+        "currency": {
+          "doc": ["ISO 4217 code for the currency of monetary amounts."]
+        },
+        "language": {
+          "doc": ["Language used for the price schedule's human-readable content."]
+        },
+        "priceAlgorithm": {
+          "doc": ["Identifier of the pricing calculation method."]
+        },
+        "minimumCost": {
+          "doc": ["Minimum charge for the price schedule."]
+        },
+        "maximumCost": {
+          "doc": ["Upper charge for the price schedule."]
+        },
+        "priceRuleStacks": {
+          "doc": ["Ordered groups of pricing rules for successive time intervals."]
+        },
+        "taxRules": {
+          "doc": ["Tax rates and the schedule charges to which they apply."]
+        },
+        "overstayRuleList": {
+          "doc": ["Rules and thresholds for charging overstay fees."]
+        },
+        "additionalSelectedServices": {
+          "doc": ["Extra services included in the offer, with their individual fees."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "AdditionalInfoType": {
+    "module_doc": ["Contains a case insensitive identifier to use for the authorization and the type of authorization to support multiple forms of identifiers."],
+    "fields": {
+      "additionalIdToken": {
+        "validate": true,
+        "identifier_string": true,
+        "non_empty": true
+      },
+      "type": {
+        "validate": true
+      }
+    },
+    "doc": [
+      "Contains a case insensitive identifier to use for the authorization and the type of",
+      "authorization to support multiple forms of identifiers.",
+      "",
+      "AdditionalInfoType is used by:",
+      "[IdTokenType](`crate::v2_0_1::datatypes::id_token_type::IdTokenType`)"
+    ]
+  },
+    "AdditionalSelectedServicesType": {
+      "module_doc": [
+        "An additional service selected for the charging session and its fee.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.4."
+      ],
+      "doc": [
+        "An additional service selected for the charging session and its fee.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.4."
+      ],
+      "fields": {
+        "serviceFee": {
+          "doc": ["Amount charged for the selected additional service."]
+        },
+        "serviceName": {
+          "doc": ["Customer-facing name of the additional service."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "AddressType": {
+      "module_doc": [
+        "Postal address details, including the name associated with the address.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.5."
+      ],
+      "doc": [
+        "Postal address details, including the name associated with the address.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.5."
+      ],
+      "fields": {
+        "name": {
+          "doc": ["Person or organization associated with the address."]
+        },
+        "address1": {
+          "doc": ["Primary street address."]
+        },
+        "address2": {
+          "doc": ["Second address line, such as a unit or suite."]
+        },
+        "city": {
+          "doc": ["City or locality in the postal address."]
+        },
+        "postalCode": {
+          "doc": ["Postal code of the address."]
+        },
+        "country": {
+          "doc": ["Country of the postal address."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "AdjustPeriodicEventStreamRequest": {
+      "module_doc": [
+        "Changes how an existing periodic monitoring stream batches and sends readings.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.1."
+      ],
+      "doc": [
+        "Updates the reporting parameters of an already open stream.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.1."
+      ],
+      "fields": {
+        "id": {
+          "doc": ["Identifier of the reported control or referenced monitoring stream."]
+        },
+        "params": {
+          "doc": ["Reporting interval and batch size for the stream."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "AdjustPeriodicEventStreamResponse": {
+      "doc": [
+        "Reports whether the stream parameters were updated.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.1."
+      ],
+      "fields": {
+        "status": {
+          "doc": ["Outcome of the requested operation."]
+        },
+        "statusInfo": {
+          "doc": ["Additional details explaining the status."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "AuthorizationData": {
+    "module_doc": ["Contains the identifier to use for authorization"],
+    "fields": {
+      "idTokenInfo": {
+        "doc": [
+          "Required when UpdateType is Full. This contains information about authorization",
+          "status, expiry and group id. For a Differential update  the following applies: If",
+          "this element is present, then this entry SHALL be added or updated in the Local",
+          "Authorization List. If this element is absent, the entry for this IdToken in the",
+          "Local Authorization List SHALL be deleted."
+        ]
+      },
+      "idToken": {
+        "doc": ["This contains the identifier which needs to be stored for authorization."]
+      }
+    }
+  },
+  "AuthorizeRequest": {
+    "module_doc": ["Authorize"],
+    "fields": {
+      "certificate": {
+        "validate": true
+      },
+      "iso15118CertificateHashData": {
+        "name": "iso_15118_certificate_hash_data",
+        "doc": ["Contains the information needed to verify the EV Contract Certificate via OCSP."]
+      },
+      "idToken": {
+        "doc": ["This contains the identifier that needs to be authorized."]
+      }
+    },
+    "doc": ["`AuthorizeRequest`, sent by the Charging Station to the CSMS."]
+  },
+  "AuthorizeResponse": {
+    "doc": [
+      "`AuthorizeResponse`, sent by the CSMS to the Charging Station in response to an",
+      "[`AuthorizeRequest`]."
+    ],
+    "fields": {
+      "certificateStatus": {
+        "doc": [
+          "Certificate status information. - if all certificates are valid: return `Accepted`. -",
+          "if one of the certificates was revoked, return `CertificateRevoked`."
+        ]
+      },
+      "idTokenInfo": {
+        "doc": ["Contains information about authorization status, expiry and group id."]
+      }
+    }
+  },
+    "BatteryDataType": {
+      "module_doc": [
+        "Identifies the battery and slot involved in a swap and describes the battery's",
+        "condition.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.8."
+      ],
+      "doc": [
+        "Identifies the battery and slot involved in a swap and describes the battery's",
+        "condition.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.8."
+      ],
+      "fields": {
+        "evseId": {
+          "doc": ["EVSE slot where the battery was inserted or removed."]
+        },
+        "serialNumber": {
+          "doc": ["Serial number of the battery involved in the event."]
+        },
+        "soC": {
+          "doc": ["Battery state of charge reported for the swap event."]
+        },
+        "soH": {
+          "doc": ["Battery state of health reported for the swap event."]
+        },
+        "productionDate": {
+          "doc": ["Date on which the battery was produced."]
+        },
+        "vendorInfo": {
+          "doc": ["Battery vendor information in a vendor-defined format."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "BatterySwapEventEnumType": {
+      "module_doc": [
+        "Identifies the kind of battery swap event being reported.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.5."
+      ],
+      "doc": [
+        "Identifies the kind of battery swap event being reported.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.5."
+      ]
+    },
+    "BatterySwapRequest": {
+      "module_doc": [
+        "Reports progress in a battery swap and correlates it with the original request when",
+        "applicable.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.4."
+      ],
+      "doc": [
+        "Reports a swap event, such as a battery being inserted or removed.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.4."
+      ],
+      "fields": {
+        "batteryData": {
+          "doc": ["Batteries involved in the event and the slots where they were handled."]
+        },
+        "eventType": {
+          "doc": ["Kind of battery swap event represented by the notification."]
+        },
+        "idToken": {
+          "doc": ["Token used to authorize the battery swap."]
+        },
+        "requestId": {
+          "doc": ["Identifier used to correlate the follow-up message with the initiating request."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "BatterySwapResponse": {
+      "doc": [
+        "Acknowledges the battery swap event. There are no message-specific response fields.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.4."
+      ],
+      "fields": {
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "BootNotificationRequest": {
+    "module_doc": [
+      "BootNotification",
+      "",
+      "The objective of this use case is to enable a Charging Station that is",
+      "powering up to register itself at a CSMS and provide the right state information.",
+      "",
+      "To be able to control Charging Stations connecting to a CSMS, Charging Stations",
+      "are required to send [`BootNotificationRequest`]. This request contains some",
+      "general information about the Charging Station."
+    ],
+    "display": true,
+    "doc": ["`BootNotificationRequest`, sent by the Charging Station to the CSMS when booting."],
+    "fields": {
+      "reason": {
+        "doc": ["This contains the reason for sending this message to the CSMS."]
+      },
+      "chargingStation": {
+        "doc": ["Identifies the Charging Station."]
+      }
+    }
+  },
+  "BootNotificationResponse": {
+    "display": true,
+    "doc": [
+      "`BootNotificationResponse`, sent by the CSMS to the Charging Station in response to a",
+      "[`BootNotificationRequest`]."
+    ],
+    "fields": {
+      "interval": {
+        "doc": [
+          "When [status](BootNotificationResponse::status) is Accepted, this contains the",
+          "heartbeat interval in seconds.",
+          "",
+          "If the CSMS returns something other than Accepted, the value of the interval field",
+          "indicates the minimum wait time before sending a next [`BootNotificationRequest`]."
+        ]
+      },
+      "status": {
+        "doc": ["This contains whether the Charging Station has been registered within the CSMS."]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information."]
+      }
+    }
+  },
+  "BootReasonEnumType": {
+    "default": "PowerUp"
+  },
+  "CancelReservationRequest": {
+    "module_doc": ["CancelReservation"],
+    "doc": ["`CancelReservationRequest`, sent by the CSMS to the Charging Station"]
+  },
+  "CancelReservationResponse": {
+    "doc": [
+      "`CancelReservationResponse`, sent by the Charging Station to the CSMS in response to",
+      "a [`CancelReservationRequest`]"
+    ],
+    "fields": {
+      "status": {
+        "doc": ["This indicates the success or failure of the canceling of a reservation by CSMS."]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information."]
+      }
+    }
+  },
+  "CertificateHashDataChainType": {
+    "fields": {
+      "certificateType": {
+        "doc": ["Required. Indicates the type of the requested certificate(s)."]
+      },
+      "certificateHashData": {
+        "doc": ["Required. Information to identify a certificate"]
+      },
+      "childCertificateHashData": {
+        "doc": ["Optional. Information to identify the child certificate(s)."]
+      }
+    }
+  },
+  "CertificateHashDataType": {
+    "fields": {
+      "issuerNameHash": {
+        "validate": true
+      },
+      "issuerKeyHash": {
+        "validate": true
+      },
+      "serialNumber": {
+        "validate": true
+      },
+      "hashAlgorithm": {
+        "doc": ["Required. Used algorithms for the hashes provided."]
+      }
+    }
+  },
+  "CertificateSignedRequest": {
+    "module_doc": ["CertificateSigned"],
+    "fields": {
+      "certificateChain": {
+        "validate": true
+      },
+      "certificateType": {
+        "doc": [
+          "Indicates the type of the signed certificate that is returned. When omitted the",
+          "certificate is used for both the 15118 connection (if implemented) and the Charging",
+          "Station to CSMS connection. This field is required when a typeOfCertificate was",
+          "included in the",
+          "[SignCertificateRequest](`crate::v2_0_1::messages::sign_certificate::SignCertificateRequest`)",
+          "that requested this certificate to be signed AND both the 15118 connection and the",
+          "Charging Station connection are implemented."
+        ]
+      }
+    },
+    "doc": ["`CertificateSignedRequest`, sent by the CSMS to the Charging Station."]
+  },
+  "CertificateSignedResponse": {
+    "doc": [
+      "`CertificateSignedResponse`, sent by the Charging Station to the CSMS in response to",
+      "a [`CertificateSignedRequest`]."
+    ],
+    "fields": {
+      "status": {
+        "doc": ["Returns whether certificate signing has been accepted, otherwise rejected."]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information."]
+      }
+    }
+  },
+    "CertificateStatusEnumType": {
+      "module_doc": [
+        "Outcome of checking a certificate's revocation status.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.11."
+      ],
+      "doc": [
+        "Outcome of checking a certificate's revocation status.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.11."
+      ]
+    },
+    "CertificateStatusRequestInfoType": {
+      "module_doc": [
+        "Identifies a certificate to check and how to obtain its revocation status.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.11."
+      ],
+      "doc": [
+        "Identifies a certificate to check and how to obtain its revocation status.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.11."
+      ],
+      "fields": {
+        "certificateHashData": {
+          "doc": ["Hash data that identifies the certificate being checked."]
+        },
+        "source": {
+          "doc": ["Source used or requested for certificate revocation information."]
+        },
+        "urls": {
+          "doc": ["Endpoints available for checking the certificate's revocation status."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "CertificateStatusSourceEnumType": {
+      "module_doc": [
+        "Mechanism used to obtain certificate revocation information.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.12."
+      ],
+      "doc": [
+        "Mechanism used to obtain certificate revocation information.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.12."
+      ]
+    },
+    "CertificateStatusType": {
+      "module_doc": [
+        "Result of a certificate revocation check, including the source and next update time",
+        "when available.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.12."
+      ],
+      "doc": [
+        "Result of a certificate revocation check, including the source and next update time",
+        "when available.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.12."
+      ],
+      "fields": {
+        "certificateHashData": {
+          "doc": ["Hash data that identifies the certificate being checked."]
+        },
+        "source": {
+          "doc": ["Source used or requested for certificate revocation information."]
+        },
+        "status": {
+          "doc": ["Revocation status returned for this certificate."]
+        },
+        "nextUpdate": {
+          "doc": ["Time when replacement certificate status information is expected."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "ChangeAvailabilityRequest": {
+    "module_doc": ["ChangeAvailability"],
+    "doc": ["`ChangeAvailabilityRequest`, sent by the CSMS to the Charging Station."],
+    "fields": {
+      "operationalStatus": {
+        "doc": [
+          "This contains the type of availability change that the Charging Station should",
+          "perform."
+        ]
+      },
+      "evse": {
+        "doc": [
+          "Contains Id’s to designate a specific EVSE/connector by index numbers. When omitted,",
+          "the message refers to the Charging Station as a whole."
+        ]
+      }
+    }
+  },
+  "ChangeAvailabilityResponse": {
+    "doc": ["`ChangeAvailabilityResponse`, sent by the Charging Station to the CSMS."],
+    "fields": {
+      "status": {
+        "doc": [
+          "This indicates whether the Charging Station is able to perform the availability",
+          "change."
+        ]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information."]
+      }
+    }
+  },
+    "ChangeTransactionTariffRequest": {
+      "module_doc": [
+        "Replaces the tariff for a specific charging transaction.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.9."
+      ],
+      "doc": [
+        "Supplies the tariff to use for the identified transaction.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.9."
+      ],
+      "fields": {
+        "tariff": {
+          "doc": ["Tariff to install or apply."]
+        },
+        "transactionId": {
+          "doc": ["Identifier of the charging transaction associated with the message."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "ChangeTransactionTariffResponse": {
+      "doc": [
+        "Reports whether the requested tariff change was accepted.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.9."
+      ],
+      "fields": {
+        "status": {
+          "doc": ["Outcome of the requested operation."]
+        },
+        "statusInfo": {
+          "doc": ["Additional details explaining the status."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "ChargingLimitSourceEnumType": {
+    "default": "Other"
+  },
+  "ChargingLimitType": {
+    "fields": {
+      "chargingLimitSource": {
+        "doc": ["Required. Represents the source of the charging limit."]
+      }
+    }
+  },
+  "ChargingNeedsType": {
+    "module_doc": ["ChargingNeedsType"],
+    "doc": [
+      "ChargingNeedsType",
+      "",
+      "ChargingNeedsType is used by:",
+      "[NotifyEVChargingNeedsRequest](`crate::v2_0_1::messages::notify_ev_charging_needs::NotifyEVChargingNeedsRequest`)"
+    ],
+    "fields": {
+      "requestedEnergyTransfer": {
+        "doc": ["Mode of energy transfer requested by the EV."]
+      },
+      "acChargingParameters": {
+        "doc": ["EV AC charging parameters."]
+      },
+      "dcChargingParameters": {
+        "doc": ["EV DC charging parameters"]
+      }
+    }
+  },
+    "ChargingPeriodType": {
+      "module_doc": [
+        "An interval in a transaction's cost breakdown, with usage measurements and an",
+        "optional tariff reference.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.15."
+      ],
+      "doc": [
+        "An interval in a transaction's cost breakdown, with usage measurements and an",
+        "optional tariff reference.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.15."
+      ],
+      "fields": {
+        "dimensions": {
+          "doc": ["Measured quantities used to account for this charging period."]
+        },
+        "tariffId": {
+          "doc": ["Identifier of the tariff associated with this entry."]
+        },
+        "startPeriod": {
+          "doc": ["Timestamp when the period begins. It ends at the next period or at session end."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "ChargingProfileCriterionType": {
+    "module_doc": [
+      "Criteria for selecting charging profiles to report.",
+      "",
+      "A ChargingProfile consists of ChargingSchedule, describing the amount of power or",
+      "current that can be delivered per time interval."
+    ],
+    "doc": [
+      "A ChargingProfile consists of ChargingSchedule, describing the amount of power or",
+      "current that can be delivered per time interval.",
+      "",
+      "ChargingProfileCriterionType is used by: get_charging_profiles",
+      "[GetChargingProfilesRequest](`crate::v2_0_1::messages::get_charging_profiles::GetChargingProfilesRequest`)"
+    ],
+    "fields": {
+      "chargingProfilePurpose": {
+        "doc": ["Optional. Defines the purpose of the schedule transferred by this profile"]
+      }
+    }
+  },
+  "ChargingProfilePurposeEnumType": {
+    "default": "TxDefaultProfile"
+  },
+  "ChargingProfileType": {
+    "fields": {
+      "transactionId": {
+        "validate": true
+      },
+      "chargingProfilePurpose": {
+        "doc": ["Required. Defines the purpose of the schedule transferred by this profile"]
+      },
+      "chargingProfileKind": {
+        "doc": ["Required. Indicates the kind of schedule."]
+      },
+      "recurrencyKind": {
+        "doc": ["Optional. Indicates the start point of a recurrence."]
+      },
+      "chargingSchedule": {
+        "doc": [
+          "Required. Schedule that contains limits for the available power or current over time.",
+          "In order to support ISO 15118 schedule negotiation, it supports at most three",
+          "schedules with associated tariff to choose from"
+        ]
+      }
+    }
+  },
+  "ChargingRateUnitEnumType": {
+    "default": "A"
+  },
+  "ChargingScheduleType": {
+    "fields": {
+      "chargingSchedulePeriod": {
+        "validate": true,
+        "doc": [
+          "Required. List of ChargingSchedulePeriod elements defining maximum power or current",
+          "usage over time. The maximum number of periods, that is supported by the Charging",
+          "Station, if less than 1024, is set by device model variable",
+          "SmartChargingCtrlr.PeriodsPerSchedule"
+        ]
+      },
+      "chargingRateUnit": {
+        "doc": ["Required. The unit of measure Limit is expressed in."]
+      },
+      "salesTariff": {
+        "doc": ["Optional. Sales tariff associated with this charging schedule."]
+      }
+    }
+  },
+    "ChargingScheduleUpdateType": {
+      "module_doc": [
+        "Revised charging or discharging limits and setpoints for a dynamic charging profile.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.20."
+      ],
+      "doc": [
+        "Revised charging or discharging limits and setpoints for a dynamic charging profile.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.20."
+      ],
+      "fields": {
+        "limit": {
+          "doc": ["Charging rate limit in the schedule's charging-rate unit."]
+        },
+        "limit_L2": {
+          "doc": ["Charging rate limit on phase L2, in the schedule's unit."]
+        },
+        "limit_L3": {
+          "doc": ["Charging rate limit on phase L3, in the schedule's unit."]
+        },
+        "dischargeLimit": {
+          "doc": ["Discharging rate limit in the schedule's unit, expressed as a negative value."]
+        },
+        "dischargeLimit_L2": {
+          "doc": ["Negative discharging rate limit on phase L2, in the schedule's unit."]
+        },
+        "dischargeLimit_L3": {
+          "doc": ["Negative discharging rate limit on phase L3, in the schedule's unit."]
+        },
+        "setpoint": {
+          "doc": ["New rate target in the schedule's charging-rate unit; negative values mean discharge."]
+        },
+        "setpoint_L2": {
+          "doc": ["Rate target on phase L2, in the schedule's unit; negative means discharge."]
+        },
+        "setpoint_L3": {
+          "doc": ["Rate target on phase L3, in the schedule's unit; negative means discharge."]
+        },
+        "setpointReactive": {
+          "doc": [
+            "Reactive rate target in the schedule's unit; positive is inductive and negative is",
+            "capacitive."
+          ]
+        },
+        "setpointReactive_L2": {
+          "doc": ["Reactive rate target on phase L2; positive is inductive and negative is capacitive."]
+        },
+        "setpointReactive_L3": {
+          "doc": ["Reactive rate target on phase L3; positive is inductive and negative is capacitive."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "ChargingStateEnumType": {
+    "default": "Idle"
+  },
+  "ChargingStationType": {
+    "fields": {
+      "serialNumber": {
+        "validate": true
+      },
+      "model": {
+        "validate": true
+      },
+      "vendorName": {
+        "validate": true
+      },
+      "firmwareVersion": {
+        "validate": true
+      },
+      "modem": {
+        "doc": ["Optional. Defines the functional parameters of a communication link"]
+      }
+    }
+  },
+  "ClearCacheRequest": {
+    "module_doc": ["ClearCache"],
+    "doc": ["`ClearCacheRequest`, sent by the CSMS to the Charging Station. No fields are defined."]
+  },
+  "ClearCacheResponse": {
+    "doc": [
+      "`ClearCacheResponse`, sent by the Charging Station to the CSMS in response to a",
+      "[`ClearCacheRequest`]."
+    ],
+    "fields": {
+      "status": {
+        "doc": ["Accepted if the Charging Station has executed the request, otherwise rejected."]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information."]
+      }
+    }
+  },
+  "ClearChargingProfileRequest": {
+    "module_doc": ["ClearChargingProfile"],
+    "doc": [
+      "`ClearChargingProfileRequest`, sent by the CSMS to the Charging Station.",
+      "",
+      "The CSMS can use this message to clear (remove) either a specific charging profile",
+      "(denoted by id) or a selection of charging profiles that match  with the values of",
+      "the optional evse, stackLevel and ChargingProfilePurpose fields."
+    ],
+    "fields": {
+      "chargingProfileCriteria": {
+        "doc": ["Specifies the charging profile."]
+      }
+    }
+  },
+  "ClearChargingProfileResponse": {
+    "doc": [
+      "`ClearChargingProfileResponse`, sent by the Charging Station to the CSMS  in response",
+      "to a [`ClearChargingProfileRequest`]."
+    ],
+    "fields": {
+      "status": {
+        "doc": ["Indicates if the Charging Station was able to execute the request."]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information."]
+      }
+    }
+  },
+  "ClearChargingProfileType": {
+    "fields": {
+      "chargingProfilePurpose": {
+        "doc": [
+          "Optional. Specifies to purpose of the charging profiles that will be cleared, if they",
+          "meet the other criteria in the request."
+        ]
+      }
+    }
+  },
+    "ClearDERControlRequest": {
+      "module_doc": [
+        "Removes a default or scheduled distributed energy resource (DER) control.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.12."
+      ],
+      "doc": [
+        "Identifies which default or scheduled DER control to clear.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.12."
+      ],
+      "fields": {
+        "isDefault": {
+          "doc": ["Selects or identifies a default control rather than a scheduled one."]
+        },
+        "controlType": {
+          "doc": ["DER function selected for the operation or associated with the notification."]
+        },
+        "controlId": {
+          "doc": ["Identifier used to select or correlate the DER control."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "ClearDERControlResponse": {
+      "doc": [
+        "Reports whether the station cleared the requested control.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.12."
+      ],
+      "fields": {
+        "status": {
+          "doc": ["Outcome of the requested operation."]
+        },
+        "statusInfo": {
+          "doc": ["Additional details explaining the status."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "ClearDisplayMessageRequest": {
+    "module_doc": ["ClearDisplayMessage"],
+    "doc": [
+      "ClearDisplayMessageRequest, sent by the CSMS to the Charging Station.",
+      "",
+      "The CSMS asks the Charging Station to clear a display message that has been",
+      "configured in the Charging Station to be cleared/removed."
+    ]
+  },
+  "ClearDisplayMessageResponse": {
+    "doc": [
+      "ClearDisplayMessageResponse, sent by the Charging Station to the CSMS in a response",
+      "to a [`ClearDisplayMessageRequest`]."
+    ],
+    "fields": {
+      "status": {
+        "doc": ["Returns whether the Charging Station has been able to remove the message."]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information."]
+      }
+    }
+  },
+  "ClearMonitoringResultType": {
+    "fields": {
+      "status": {
+        "doc": ["Required. Result of the clear request for this monitor, identified by its Id."]
+      },
+      "statusInfo": {
+        "doc": ["Optional. Detailed status information."]
+      }
+    }
+  },
+    "ClearTariffsRequest": {
+      "module_doc": [
+        "Removes stored tariffs, optionally for a specific EVSE.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.15."
+      ],
+      "doc": [
+        "Selects the tariff identifiers to clear and, when supplied, the EVSE to which the",
+        "operation applies.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.15."
+      ],
+      "fields": {
+        "tariffIds": {
+          "doc": ["Identifiers of the tariffs to clear."]
+        },
+        "evseId": {
+          "doc": ["Identifier of the EVSE to which this operation applies."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "ClearTariffsResponse": {
+      "doc": [
+        "Returns the result for each tariff the request attempted to clear.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.15."
+      ],
+      "fields": {
+        "clearTariffsResult": {
+          "doc": ["Per-tariff outcomes of the clearing request."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "ClearTariffsResultType": {
+      "module_doc": [
+        "Outcome of attempting to remove a single tariff.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.24."
+      ],
+      "doc": [
+        "Outcome of attempting to remove a single tariff.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.24."
+      ],
+      "fields": {
+        "statusInfo": {
+          "doc": ["Additional details explaining the status."]
+        },
+        "tariffId": {
+          "doc": ["Identifier of the tariff associated with this entry."]
+        },
+        "status": {
+          "doc": ["Outcome of the requested operation."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "ClearVariableMonitoringRequest": {
+    "module_doc": ["ClearVariableMonitoring"],
+    "doc": ["ClearVariableMonitoringRequest, sent by the CSMS to the Charging Station."]
+  },
+  "ClearVariableMonitoringResponse": {
+    "doc": ["ClearVariableMonitoringResponse, sent by the Charging Station to the CSMS."],
+    "fields": {
+      "clearMonitoringResult": {
+        "doc": ["List of result statuses per monitor."]
+      }
+    }
+  },
+  "ClearedChargingLimitRequest": {
+    "module_doc": ["ClearedChargingLimit"],
+    "doc": ["ClearedChargingLimitRequest, sent by the Charging Station to the CSMS"],
+    "fields": {
+      "chargingLimitSource": {
+        "doc": ["Source of the charging limit."]
+      }
+    }
+  },
+  "ClearedChargingLimitResponse": {
+    "doc": ["ClearedChargingLimitResponse, sent by the CSMS to the Charging Station."]
+  },
+    "ClosePeriodicEventStreamRequest": {
+      "module_doc": [
+        "Stops reporting on an open periodic monitoring stream.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.17."
+      ],
+      "doc": [
+        "Identifies the stream to close.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.17."
+      ],
+      "fields": {
+        "id": {
+          "doc": ["Identifier of the reported control or referenced monitoring stream."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "ClosePeriodicEventStreamResponse": {
+      "doc": [
+        "Acknowledges the request to close the stream. There are no message-specific response",
+        "fields.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.17."
+      ],
+      "fields": {
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "ComponentCriterionEnumType": {
+    "default": "Available"
+  },
+  "ComponentType": {
+    "module_doc": ["A physical or logical component"],
+    "fields": {
+      "name": {
+        "validate": true
+      },
+      "instance": {
+        "validate": true
+      },
+      "evse": {
+        "doc": [
+          "Specifies the EVSE when component is located at EVSE level, also specifies the",
+          "connector when component is located at Connector level"
+        ]
+      }
+    }
+  },
+  "ComponentVariableType": {
+    "module_doc": ["Struct to report components, variables and variable attributes and characteristics."],
+    "doc": [
+      "Selects a component and, optionally, a variable for a report.",
+      "",
+      "ComponentVariableType is used by:",
+      "[GetMonitoringReportRequest](`crate::v2_0_1::messages::get_monitoring_report::GetMonitoringReportRequest`)",
+      "[GetReportRequest](`crate::v2_0_1::messages::get_report::GetReportRequest`)"
+    ],
+    "fields": {
+      "component": {
+        "doc": ["Required. Component for which a report of Variable is requested."]
+      },
+      "variable": {
+        "doc": ["Optional. Variable for which the report is requested."]
+      }
+    }
+  },
+  "ConnectorEnumType": {
+    "default": "Unknown",
+    "doc": [
+      "Allowed values of ConnectorCode. This enumeration does not attempt to include every",
+      "possible power connector type worldwide as an individual type, but to specifically",
+      "define those that are known to be in use (or likely to be in use) in the Charging",
+      "Stations using the OCPP protocol. In particular, many of the very large number of",
+      "domestic electrical sockets designs in use in many countries are excluded, unless",
+      "there is evidence that they are or are likely to be approved for use on Charging",
+      "Stations in some jurisdictions (e.g. as secondary connectors for charging light EVs",
+      "such as electric scooters). These light connector types can be represented with the",
+      "enumeration value Other1PhMax16A. Similarly, any single phase connector not otherwise",
+      "enumerated that is rated for 16A or over should be reported as Other1PhOver16A. All 3",
+      "phase connector types not explicitly enumerated should be represented as Other3Ph."
+    ]
+  },
+    "ConstantStreamDataType": {
+      "module_doc": [
+        "Identifies a periodic stream and records the monitoring source and reporting settings",
+        "that apply across notifications.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.28."
+      ],
+      "doc": [
+        "Identifies a periodic stream and records the monitoring source and reporting settings",
+        "that apply across notifications.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.28."
+      ],
+      "fields": {
+        "id": {
+          "doc": ["Identifier of the reported control or referenced monitoring stream."]
+        },
+        "params": {
+          "doc": ["Reporting interval and batch size for the stream."]
+        },
+        "variableMonitoringId": {
+          "doc": ["Identifier of the variable monitor that supplies the stream's readings."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "ControlModeEnumType": {
+      "module_doc": [
+        "Distinguishes control by an agreed charging schedule from dynamic control.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.25."
+      ],
+      "doc": [
+        "Distinguishes control by an agreed charging schedule from dynamic control.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.25."
+      ]
+    },
+    "CostDetailsType": {
+      "module_doc": [
+        "Breaks down transaction usage and cost by period and reports any costing failure.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.30."
+      ],
+      "doc": [
+        "Breaks down transaction usage and cost by period and reports any costing failure.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.30."
+      ],
+      "fields": {
+        "chargingPeriods": {
+          "doc": ["Usage broken down by interval for costing the transaction."]
+        },
+        "totalCost": {
+          "doc": ["Aggregate charges for the transaction, broken down by cost component."]
+        },
+        "totalUsage": {
+          "doc": ["Aggregate energy and elapsed-time measurements for the transaction."]
+        },
+        "failureToCalculate": {
+          "doc": ["Whether calculation of the transaction cost failed."]
+        },
+        "failureReason": {
+          "doc": ["Explanation of why the transaction cost could not be calculated."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "CostDimensionEnumType": {
+      "module_doc": [
+        "The quantity being measured for a transaction cost breakdown.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.26."
+      ],
+      "doc": [
+        "The quantity being measured for a transaction cost breakdown.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.26."
+      ]
+    },
+    "CostDimensionType": {
+      "module_doc": [
+        "A measured quantity in a charging period, expressed in the unit implied by its",
+        "dimension.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.31."
+      ],
+      "doc": [
+        "A measured quantity in a charging period, expressed in the unit implied by its",
+        "dimension.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.31."
+      ],
+      "fields": {
+        "type": {
+          "doc": ["Quantity measured by this entry, which also determines the unit of its volume."]
+        },
+        "volume": {
+          "doc": ["Measured amount, in the unit implied by the cost dimension."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "CostUpdatedRequest": {
+    "module_doc": ["CostUpdated"],
+    "fields": {
+      "transactionId": {
+        "validate": true
+      }
+    },
+    "doc": [
+      "CostUpdatedRequest, sent by the CSMS to the Charging Station.",
+      "",
+      "With this request the CSMS can send the current cost of a transaction to a Charging",
+      "Station."
+    ]
+  },
+  "CostUpdatedResponse": {
+    "doc": [
+      "CostUpdatedResponse, sent by the Charging Station to the CSMS in response to",
+      "[`CostUpdatedRequest`].",
+      "",
+      "No fields are defined."
+    ]
+  },
+  "CustomerInformationRequest": {
+    "module_doc": ["CustomerInformation"],
+    "fields": {
+      "customerIdentifier": {
+        "validate": true
+      },
+      "idToken": {
+        "doc": [
+          "The IdToken of the customer this request refers to. One of the possible identifiers",
+          "(customerIdentifier, customerIdToken or customerCertificate) should be in the request",
+          "message."
+        ]
+      },
+      "customerCertificate": {
+        "doc": [
+          "The Certificate of the customer this request refers to. One of the possible",
+          "identifiers (customerIdentifier, customerIdToken or customerCertificate) should be in",
+          "the request message."
+        ]
+      }
+    },
+    "doc": ["CustomerInformationRequest, sent by the CSMS to the Charging Station"]
+  },
+  "CustomerInformationResponse": {
+    "doc": ["CustomerInformationResponse"],
+    "fields": {
+      "status": {
+        "doc": ["Indicates whether the request was accepted."]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information."]
+      }
+    }
+  },
+  "DCChargingParametersType": {
+    "fields": {
+      "stateOfCharge": {
+        "validate": true
+      },
+      "fullSoC": {
+        "validate": true,
+        "name": "full_soc"
+      },
+      "bulkSoC": {
+        "validate": true,
+        "name": "bulk_soc"
+      }
+    }
+  },
+    "DERChargingParametersType": {
+      "module_doc": [
+        "EV and EVSE electrical capabilities for distributed energy resource control during",
+        "bidirectional charging.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.34."
+      ],
+      "doc": [
+        "EV and EVSE electrical capabilities for distributed energy resource control during",
+        "bidirectional charging.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.34."
+      ],
+      "fields": {
+        "evSupportedDERControl": {
+          "doc": ["Bitmap of DER control functions supported by the EV."]
+        },
+        "evOverExcitedMaxDischargePower": {
+          "doc": ["Largest active power the EV can inject at the specified overexcited power factor."]
+        },
+        "evOverExcitedPowerFactor": {
+          "doc": ["Power factor at the EV's specified minimum injection of reactive power."]
+        },
+        "evUnderExcitedMaxDischargePower": {
+          "doc": ["Largest active power the EV can inject at the specified underexcited power factor."]
+        },
+        "evUnderExcitedPowerFactor": {
+          "doc": ["Power factor at the EV's specified minimum absorption of reactive power."]
+        },
+        "maxApparentPower": {
+          "doc": ["Upper total apparent power supported by both the EV and EVSE, in VA."]
+        },
+        "maxChargeApparentPower": {
+          "doc": [
+            "Upper apparent power for absorption, in VA, based on the smaller of the EV and EVSE",
+            "limits. This is the total across phases unless L2 and L3 are supplied separately, in",
+            "which case it represents L1."
+          ]
+        },
+        "maxChargeApparentPower_L2": {
+          "doc": [
+            "Upper apparent power for absorption on phase L2, in VA, based on the smaller of the",
+            "EV and EVSE limits."
+          ]
+        },
+        "maxChargeApparentPower_L3": {
+          "doc": [
+            "Upper apparent power for absorption on phase L3, in VA, based on the smaller of the",
+            "EV and EVSE limits."
+          ]
+        },
+        "maxDischargeApparentPower": {
+          "doc": [
+            "Upper apparent power for injection, in VA, based on the smaller of the EV and EVSE",
+            "limits. This is the total across phases unless L2 and L3 are supplied separately, in",
+            "which case it represents L1."
+          ]
+        },
+        "maxDischargeApparentPower_L2": {
+          "doc": [
+            "Upper apparent power for injection on phase L2, in VA, based on the smaller of the EV",
+            "and EVSE limits."
+          ]
+        },
+        "maxDischargeApparentPower_L3": {
+          "doc": [
+            "Upper apparent power for injection on phase L3, in VA, based on the smaller of the EV",
+            "and EVSE limits."
+          ]
+        },
+        "maxChargeReactivePower": {
+          "doc": [
+            "Upper reactive power for absorption, in var, based on the smaller of the EV and EVSE",
+            "limits. This is the total across phases unless L2 and L3 are supplied separately, in",
+            "which case it represents L1."
+          ]
+        },
+        "maxChargeReactivePower_L2": {
+          "doc": [
+            "Upper reactive power for absorption on phase L2, in var, based on the smaller of the",
+            "EV and EVSE limits."
+          ]
+        },
+        "maxChargeReactivePower_L3": {
+          "doc": [
+            "Upper reactive power for absorption on phase L3, in var, based on the smaller of the",
+            "EV and EVSE limits."
+          ]
+        },
+        "minChargeReactivePower": {
+          "doc": [
+            "Lower reactive power for absorption, in var, based on the larger of the EV and EVSE",
+            "limits. This is the total across phases unless L2 and L3 are supplied separately, in",
+            "which case it represents L1."
+          ]
+        },
+        "minChargeReactivePower_L2": {
+          "doc": [
+            "Lower reactive power for absorption on phase L2, in var, based on the larger of the",
+            "EV and EVSE limits."
+          ]
+        },
+        "minChargeReactivePower_L3": {
+          "doc": [
+            "Lower reactive power for absorption on phase L3, in var, based on the larger of the",
+            "EV and EVSE limits."
+          ]
+        },
+        "maxDischargeReactivePower": {
+          "doc": [
+            "Upper reactive power for injection, in var, based on the smaller of the EV and EVSE",
+            "limits. This is the total across phases unless L2 and L3 are supplied separately, in",
+            "which case it represents L1."
+          ]
+        },
+        "maxDischargeReactivePower_L2": {
+          "doc": [
+            "Upper reactive power for injection on phase L2, in var, based on the smaller of the",
+            "EV and EVSE limits."
+          ]
+        },
+        "maxDischargeReactivePower_L3": {
+          "doc": [
+            "Upper reactive power for injection on phase L3, in var, based on the smaller of the",
+            "EV and EVSE limits."
+          ]
+        },
+        "minDischargeReactivePower": {
+          "doc": [
+            "Lower reactive power for injection, in var, based on the larger of the EV and EVSE",
+            "limits. This is the total across phases unless L2 and L3 are supplied separately, in",
+            "which case it represents L1."
+          ]
+        },
+        "minDischargeReactivePower_L2": {
+          "doc": [
+            "Lower reactive power for injection on phase L2, in var, based on the larger of the EV",
+            "and EVSE limits."
+          ]
+        },
+        "minDischargeReactivePower_L3": {
+          "doc": [
+            "Lower reactive power for injection on phase L3, in var, based on the larger of the EV",
+            "and EVSE limits."
+          ]
+        },
+        "nominalVoltage": {
+          "doc": ["Nominal line voltage supported by the EV and EVSE."]
+        },
+        "nominalVoltageOffset": {
+          "doc": ["RMS voltage offset between the station connection and the utility coupling point."]
+        },
+        "maxNominalVoltage": {
+          "doc": ["Upper operating AC RMS voltage supported by both the EV and EVSE."]
+        },
+        "minNominalVoltage": {
+          "doc": ["Lower operating AC RMS voltage supported by both the EV and EVSE."]
+        },
+        "evInverterManufacturer": {
+          "doc": ["Manufacturer of the EV inverter."]
+        },
+        "evInverterModel": {
+          "doc": ["Model identifier of the EV inverter."]
+        },
+        "evInverterSerialNumber": {
+          "doc": ["Serial number identifying the EV inverter."]
+        },
+        "evInverterSwVersion": {
+          "doc": ["Software revision running on the EV inverter."]
+        },
+        "evInverterHwVersion": {
+          "doc": ["Hardware revision of the EV inverter."]
+        },
+        "evIslandingDetectionMethod": {
+          "doc": ["Islanding detection method reported by the EV."]
+        },
+        "evIslandingTripTime": {
+          "doc": ["Time before the EV trips after detecting an island."]
+        },
+        "evMaximumLevel1DCInjection": {
+          "doc": ["Upper DC injection current allowed during level 1 charging."]
+        },
+        "evDurationLevel1DCInjection": {
+          "doc": ["Maximum time DC current may be injected during level 1 charging."]
+        },
+        "evMaximumLevel2DCInjection": {
+          "doc": ["Upper DC injection current allowed during level 2 charging."]
+        },
+        "evDurationLevel2DCInjection": {
+          "doc": ["Maximum time DC current may be injected during level 2 charging."]
+        },
+        "evReactiveSusceptance": {
+          "doc": ["Reactive susceptance reported by the EV, measured in siemens."]
+        },
+        "evSessionTotalDischargeEnergyAvailable": {
+          "doc": ["Total energy the EV can supply over this session, in Wh."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "DERControlEnumType": {
+      "module_doc": [
+        "Identifies the DER control function being configured or reported.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.33."
+      ],
+      "doc": [
+        "Identifies the DER control function being configured or reported.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.33."
+      ]
+    },
+    "DERControlStatusEnumType": {
+      "module_doc": [
+        "Result of a request to configure, retrieve, or clear a DER control.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.34."
+      ],
+      "doc": [
+        "Result of a request to configure, retrieve, or clear a DER control.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.34."
+      ]
+    },
+    "DERCurveGetType": {
+      "module_doc": [
+        "A DER curve reported with its identifier, function, and current configuration state.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.35."
+      ],
+      "doc": [
+        "A DER curve reported with its identifier, function, and current configuration state.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.35."
+      ],
+      "fields": {
+        "curve": {
+          "doc": ["Parameters and data points of the DER control curve."]
+        },
+        "id": {
+          "doc": ["Identifier of the reported control or referenced monitoring stream."]
+        },
+        "curveType": {
+          "doc": ["DER control function represented by the curve."]
+        },
+        "isDefault": {
+          "doc": ["Selects or identifies a default control rather than a scheduled one."]
+        },
+        "isSuperseded": {
+          "doc": ["Whether another control has superseded this reported setting."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "DERCurvePointsType": {
+      "module_doc": [
+        "Ordered coordinate lists that define a DER control curve.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.36."
+      ],
+      "doc": [
+        "Ordered coordinate lists that define a DER control curve.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.36."
+      ],
+      "fields": {
+        "x": {
+          "doc": ["Independent coordinates of the curve points, in point order."]
+        },
+        "y": {
+          "doc": ["Dependent coordinates paired with the X values, in the declared Y unit."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "DERCurveType": {
+      "module_doc": [
+        "Settings for a DER control curve, including its response, priority, and applicable",
+        "time window.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.37."
+      ],
+      "doc": [
+        "Settings for a DER control curve, including its response, priority, and applicable",
+        "time window.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.37."
+      ],
+      "fields": {
+        "curveData": {
+          "doc": ["Paired coordinates defining the curve's shape."]
+        },
+        "hysteresis": {
+          "doc": ["Conditions for returning to normal operation after a grid event."]
+        },
+        "priority": {
+          "doc": ["Relative priority of this control setting, where zero is highest."]
+        },
+        "reactivePowerParams": {
+          "doc": ["Reference-voltage parameters for reactive power control."]
+        },
+        "voltageParams": {
+          "doc": ["Voltage monitoring and cessation settings for the curve."]
+        },
+        "yUnit": {
+          "doc": ["Unit of the dependent coordinates of the curve."]
+        },
+        "responseTime": {
+          "doc": ["Seconds to reach 90% of a new target; zero leaves the response time unlimited."]
+        },
+        "startTime": {
+          "doc": ["Time when the setting or rule becomes active."]
+        },
+        "duration": {
+          "doc": ["Length of the interval or active period, in seconds."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "DERUnitEnumType": {
+      "module_doc": [
+        "Unit used for the dependent values of a DER control curve or setting.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.35."
+      ],
+      "doc": [
+        "Unit used for the dependent values of a DER control curve or setting.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.35."
+      ]
+    },
+  "DataEnumType": {
+    "variants": {
+      "dateTime": "Datetime"
+    }
+  },
+  "DataTransferRequest": {
+    "module_doc": ["DataTransfer"],
+    "fields": {
+      "messageId": {
+        "validate": true
+      },
+      "vendorId": {
+        "validate": true
+      }
+    },
+    "module": "datatransfer",
+    "doc": ["DataTransferRequest, sent either by the CSMS to the Charging Station or vice versa."]
+  },
+  "DataTransferResponse": {
+    "module": "datatransfer",
+    "doc": [
+      "This contains the field definition of the DataTransferResponse PDU sent by the",
+      "Charging Station to the CSMS or vice versa in response to a DataTransferRequest."
+    ],
+    "fields": {
+      "status": {
+        "doc": ["This indicates the success or failure of the data transfer."]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information."]
+      }
+    }
+  },
+    "DayOfWeekEnumType": {
+      "module_doc": [
+        "Local calendar day used to restrict when a tariff applies.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.31."
+      ],
+      "doc": [
+        "Local calendar day used to restrict when a tariff applies.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.31."
+      ]
+    },
+  "DeleteCertificateRequest": {
+    "module_doc": ["DeleteCertificate"],
+    "doc": [
+      "Used by the CSMS to request deletion of an installed certificate on a Charging",
+      "Station."
+    ],
+    "fields": {
+      "certificateHashData": {
+        "doc": ["Indicates the certificate of which deletion isrequested."]
+      }
+    }
+  },
+  "DeleteCertificateResponse": {
+    "doc": ["Response to a DeleteCertificateRequest."],
+    "fields": {
+      "status": {
+        "doc": ["Charging Station indicates if it can process the request."]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information."]
+      }
+    }
+  },
+    "EVAbsolutePriceScheduleEntryType": {
+      "module_doc": [
+        "One time interval and its EV-provided pricing rules.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.40."
+      ],
+      "doc": [
+        "One time interval and its EV-provided pricing rules.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.40."
+      ],
+      "fields": {
+        "duration": {
+          "doc": ["Length of the interval or active period, in seconds."]
+        },
+        "evPriceRule": {
+          "doc": ["EV energy prices for the power bands in this interval."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "EVAbsolutePriceScheduleType": {
+      "module_doc": [
+        "An EV-provided schedule of energy prices starting at an absolute time.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.41."
+      ],
+      "doc": [
+        "An EV-provided schedule of energy prices starting at an absolute time.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.41."
+      ],
+      "fields": {
+        "timeAnchor": {
+          "doc": ["Absolute time from which the schedule's intervals are measured."]
+        },
+        "currency": {
+          "doc": ["ISO 4217 code for the currency of monetary amounts."]
+        },
+        "evAbsolutePriceScheduleEntries": {
+          "doc": ["The EV's pricing rules, grouped by duration."]
+        },
+        "priceAlgorithm": {
+          "doc": ["Identifier of the pricing calculation method."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "EVEnergyOfferType": {
+      "module_doc": [
+        "Pairs the EV's proposed power schedule with pricing information for the proposed",
+        "transfer.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.42."
+      ],
+      "doc": [
+        "Pairs the EV's proposed power schedule with pricing information for the proposed",
+        "transfer.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.42."
+      ],
+      "fields": {
+        "evAbsolutePriceSchedule": {
+          "doc": ["Price schedule proposed by the EV for this energy offer."]
+        },
+        "evPowerSchedule": {
+          "doc": ["Power schedule proposed by the EV for this energy offer."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "EVPowerScheduleEntryType": {
+      "module_doc": [
+        "One segment of an EV power schedule, with a power value and duration.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.44."
+      ],
+      "doc": [
+        "One segment of an EV power schedule, with a power value and duration.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.44."
+      ],
+      "fields": {
+        "duration": {
+          "doc": ["Length of the interval or active period, in seconds."]
+        },
+        "power": {
+          "doc": [
+            "Power for this schedule segment or curve point; positive charges and negative",
+            "discharges."
+          ]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "EVPowerScheduleType": {
+      "module_doc": [
+        "The power schedule proposed by the EV, anchored to a start time.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.45."
+      ],
+      "doc": [
+        "The power schedule proposed by the EV, anchored to a start time.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.45."
+      ],
+      "fields": {
+        "evPowerScheduleEntries": {
+          "doc": ["Successive power and duration segments proposed by the EV."]
+        },
+        "timeAnchor": {
+          "doc": ["Absolute time from which the schedule's intervals are measured."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "EVPriceRuleType": {
+      "module_doc": [
+        "An EV-provided energy fee for a band of power.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.46."
+      ],
+      "doc": [
+        "An EV-provided energy fee for a band of power.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.46."
+      ],
+      "fields": {
+        "energyFee": {
+          "doc": ["Fee for energy in the matching power band."]
+        },
+        "powerRangeStart": {
+          "doc": ["Lower power boundary of the price band."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "EnergyTransferModeEnumType": {
+    "default": "AC_single_phase"
+  },
+    "EnterServiceGetType": {
+      "module_doc": [
+        "A reported enter-service setting with its control identifier.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.38."
+      ],
+      "doc": [
+        "A reported enter-service setting with its control identifier.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.38."
+      ],
+      "fields": {
+        "enterService": {
+          "doc": ["Settings for returning the resource to service."]
+        },
+        "id": {
+          "doc": ["Identifier of the reported control or referenced monitoring stream."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "EnterServiceType": {
+      "module_doc": [
+        "Grid conditions and timing for bringing a resource into service.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.39."
+      ],
+      "doc": [
+        "Grid conditions and timing for bringing a resource into service.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.39."
+      ],
+      "fields": {
+        "priority": {
+          "doc": ["Relative priority of this control setting, where zero is highest."]
+        },
+        "highVoltage": {
+          "doc": ["Upper grid voltage threshold for entering service."]
+        },
+        "lowVoltage": {
+          "doc": ["Lower grid voltage threshold for entering service."]
+        },
+        "highFreq": {
+          "doc": ["Upper grid frequency threshold for entering service."]
+        },
+        "lowFreq": {
+          "doc": ["Lower grid frequency threshold for entering service."]
+        },
+        "delay": {
+          "doc": ["Delay before entering service after qualifying grid conditions are met."]
+        },
+        "randomDelay": {
+          "doc": ["Randomized delay used before entering service."]
+        },
+        "rampRate": {
+          "doc": ["Power ramp duration, in seconds, for entering service."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "EvseKindEnumType": {
+      "module_doc": [
+        "EVSE category used when deciding whether a tariff condition applies.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.40."
+      ],
+      "doc": [
+        "EVSE category used when deciding whether a tariff condition applies.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.40."
+      ]
+    },
+  "FirmwareStatusEnumType": {
+    "default": "Idle"
+  },
+  "FirmwareStatusNotificationRequest": {
+    "module_doc": ["FirmwareStatusNotification"],
+    "doc": ["FirmwareStatusNotificationRequest, sent by the Charging Station to the CSMS."],
+    "fields": {
+      "status": {
+        "doc": ["This contains the progress status of the firmware installation."]
+      }
+    }
+  },
+  "FirmwareStatusNotificationResponse": {
+    "doc": [
+      "FirmwareStatusNotificationResponse, sent by the CSMS to the Charging Station in response to a FirmwareStatusNotificationRequest."
+    ]
+  },
+    "FixedPFGetType": {
+      "module_doc": [
+        "A reported fixed power-factor setting with its identifier and state.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.49."
+      ],
+      "doc": [
+        "A reported fixed power-factor setting with its identifier and state.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.49."
+      ],
+      "fields": {
+        "fixedPF": {
+          "doc": ["Reported fixed power factor and excitation settings."]
+        },
+        "id": {
+          "doc": ["Identifier of the reported control or referenced monitoring stream."]
+        },
+        "isDefault": {
+          "doc": ["Selects or identifies a default control rather than a scheduled one."]
+        },
+        "isSuperseded": {
+          "doc": ["Whether another control has superseded this reported setting."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "FixedPFType": {
+      "module_doc": [
+        "A control that maintains a specified power factor during its active period.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.50."
+      ],
+      "doc": [
+        "A control that maintains a specified power factor during its active period.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.50."
+      ],
+      "fields": {
+        "priority": {
+          "doc": ["Relative priority of this control setting, where zero is highest."]
+        },
+        "displacement": {
+          "doc": ["Magnitude of the power factor, from zero to one."]
+        },
+        "excitation": {
+          "doc": ["True for reactive-power absorption; false for reactive-power injection."]
+        },
+        "startTime": {
+          "doc": ["Time when the setting or rule becomes active."]
+        },
+        "duration": {
+          "doc": ["Length of the interval or active period, in seconds."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "FixedVarGetType": {
+      "module_doc": [
+        "A reported fixed reactive-power setting with its identifier and state.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.51."
+      ],
+      "doc": [
+        "A reported fixed reactive-power setting with its identifier and state.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.51."
+      ],
+      "fields": {
+        "fixedVar": {
+          "doc": ["Fixed reactive-power setpoint and related settings."]
+        },
+        "id": {
+          "doc": ["Identifier of the reported control or referenced monitoring stream."]
+        },
+        "isDefault": {
+          "doc": ["Selects or identifies a default control rather than a scheduled one."]
+        },
+        "isSuperseded": {
+          "doc": ["Whether another control has superseded this reported setting."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "FixedVarType": {
+      "module_doc": [
+        "A control that holds a reactive-power setpoint during its active period.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.52."
+      ],
+      "doc": [
+        "A control that holds a reactive-power setpoint during its active period.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.52."
+      ],
+      "fields": {
+        "priority": {
+          "doc": ["Relative priority of this control setting, where zero is highest."]
+        },
+        "setpoint": {
+          "doc": ["Reactive-power target maintained by the control, expressed in the accompanying unit."]
+        },
+        "unit": {
+          "doc": ["Unit used for the fixed reactive-power setpoint."]
+        },
+        "startTime": {
+          "doc": ["Time when the setting or rule becomes active."]
+        },
+        "duration": {
+          "doc": ["Length of the interval or active period, in seconds."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "FreqDroopGetType": {
+      "module_doc": [
+        "A reported frequency-droop setting with its identifier and state.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.53."
+      ],
+      "doc": [
+        "A reported frequency-droop setting with its identifier and state.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.53."
+      ],
+      "fields": {
+        "freqDroop": {
+          "doc": ["Frequency thresholds and droop characteristics for active power control."]
+        },
+        "id": {
+          "doc": ["Identifier of the reported control or referenced monitoring stream."]
+        },
+        "isDefault": {
+          "doc": ["Selects or identifies a default control rather than a scheduled one."]
+        },
+        "isSuperseded": {
+          "doc": ["Whether another control has superseded this reported setting."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "FreqDroopType": {
+      "module_doc": [
+        "Defines how active power responds when grid frequency leaves the configured band.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.54."
+      ],
+      "doc": [
+        "Defines how active power responds when grid frequency leaves the configured band.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.54."
+      ],
+      "fields": {
+        "priority": {
+          "doc": ["Relative priority of this control setting, where zero is highest."]
+        },
+        "overFreq": {
+          "doc": ["Frequency threshold above which the over-frequency droop applies."]
+        },
+        "underFreq": {
+          "doc": ["Frequency threshold below which the under-frequency droop applies."]
+        },
+        "overDroop": {
+          "doc": ["Droop applied for frequencies above the upper threshold."]
+        },
+        "underDroop": {
+          "doc": ["Droop applied for frequencies below the lower threshold."]
+        },
+        "responseTime": {
+          "doc": ["Time for the control to move toward its new target after an input change."]
+        },
+        "startTime": {
+          "doc": ["Time when the setting or rule becomes active."]
+        },
+        "duration": {
+          "doc": ["Length of the interval or active period, in seconds."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "Get15118EVCertificateRequest": {
+    "module_doc": ["Get15118EVCertificate"],
+    "fields": {
+      "iso15118SchemaVersion": {
+        "validate": true,
+        "name": "iso_15118_schema_version"
+      },
+      "exiRequest": {
+        "validate": true
+      },
+      "action": {
+        "doc": ["Defines whether certificate needs to be installed or updated."]
+      }
+    },
+    "module": "get_15118ev_certificate",
+    "doc": [
+      "Get15118EVCertificateRequest, sent by the Charging Station to the CSMS.",
+      "",
+      "If an ISO 15118 vehicle selects the service Certificate installation.",
+      "",
+      "NOTE: This message is based on CertificateInstallationReq Res from ISO 15118 2."
+    ]
+  },
+  "Get15118EVCertificateResponse": {
+    "module": "get_15118ev_certificate",
+    "doc": [
+      "Get15118EVCertificateResponse, Response message from CSMS to Charging Station.",
+      "",
+      "Containing the status and optionally new certificate.",
+      "",
+      "NOTE: This message is based on CertificateInstallationReq Res from ISO 15118-2."
+    ],
+    "fields": {
+      "status": {
+        "doc": ["Indicates whether the message was processed properly."]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information"]
+      }
+    }
+  },
+  "GetBaseReportRequest": {
+    "module_doc": ["GetBaseReport"],
+    "doc": ["GetBaseReportRequest, sent by the CSMS to the Charging Station."],
+    "fields": {
+      "reportBase": {
+        "doc": ["This field specifies the report base."]
+      }
+    }
+  },
+  "GetBaseReportResponse": {
+    "doc": ["Response to a GetBaseReportRequest."],
+    "fields": {
+      "status": {
+        "doc": ["This indicates whether the Charging Station is able to accept this request."]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information."]
+      }
+    }
+  },
+    "GetCertificateChainStatusRequest": {
+      "module_doc": [
+        "Checks revocation status for certificates in a chain.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.25."
+      ],
+      "doc": [
+        "Lists the certificates to check and the available revocation sources.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.25."
+      ],
+      "fields": {
+        "certificateStatusRequests": {
+          "doc": ["Certificates to check and the sources to use for their checks."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "GetCertificateChainStatusResponse": {
+      "doc": [
+        "Returns the revocation check results for the requested certificates.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.25."
+      ],
+      "fields": {
+        "certificateStatus": {
+          "doc": ["Revocation-check results for the requested certificates."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "GetCertificateIdUseEnumType": {
+    "default": "CSMSRootCertificate"
+  },
+  "GetCertificateStatusRequest": {
+    "module_doc": ["GetCertificateStatus"],
+    "doc": ["GetCertificateStatusRequest, sent by the Charging Station to the CSMS."],
+    "fields": {
+      "ocspRequestData": {
+        "doc": ["Indicates the certificate of which the status isrequested."]
+      }
+    }
+  },
+  "GetCertificateStatusResponse": {
+    "doc": ["GetCertificateStatusResponse, sent by the CSMS to the Charging Station."],
+    "fields": {
+      "status": {
+        "doc": [
+          "This indicates whether the charging stationwas able to retrieve the OCSP certificate",
+          "status."
+        ]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information."]
+      }
+    }
+  },
+  "GetChargingProfilesRequest": {
+    "module_doc": [
+      "The message GetChargingProfilesRequest can be used by the CSMS to request installed",
+      "charging profiles from the Charging Station. The charging profiles will then be",
+      "reported by the Charging Station via ReportChargingProfilesRequest messages."
+    ],
+    "doc": [
+      "The message GetChargingProfilesRequest can be used by the CSMS to request installed",
+      "charging profiles from the Charging Station. The charging profiles will then be",
+      "reported by the Charging Station via ReportChargingProfilesRequest messages."
+    ],
+    "fields": {
+      "chargingProfile": {
+        "doc": ["Specifies the charging profile"]
+      }
+    }
+  },
+  "GetChargingProfilesResponse": {
+    "doc": [
+      "This contains the field definition of the GetChargingProfilesResponse PDU sent by the",
+      "Charging Station to the CSMS in response to a GetChargingProfilesRequest."
+    ],
+    "fields": {
+      "status": {
+        "doc": [
+          "This indicates whether the Charging Station isable to process this request and will",
+          "sendReportChargingProfilesRequest messages"
+        ]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information"]
+      }
+    }
+  },
+  "GetCompositeScheduleRequest": {
+    "module_doc": ["GetCompositeSchedule"],
+    "doc": ["GetCompositeScheduleRequest, sent by the CSMS to the Charging Station."],
+    "fields": {
+      "chargingRateUnit": {
+        "doc": ["Can be used to force a power or current profile"]
+      }
+    }
+  },
+  "GetCompositeScheduleResponse": {
+    "doc": [
+      "GetCompositeScheduleResponse, sent by the Charging Station to the CSMS in response to",
+      "a GetCompositeScheduleRequest."
+    ],
+    "fields": {
+      "status": {
+        "doc": ["The Charging Station will indicate if it was ableto process the request"]
+      },
+      "schedule": {
+        "doc": [
+          "This field contains the calculated compositeschedule. It may only be omitted when",
+          "this messagecontains status Rejected"
+        ]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information"]
+      }
+    }
+  },
+    "GetDERControlRequest": {
+      "module_doc": [
+        "Requests a station's DER configuration. The settings are sent separately in",
+        "ReportDERControl.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.29."
+      ],
+      "doc": [
+        "Selects the DER controls to report and supplies an identifier for the follow-up",
+        "report.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.29."
+      ],
+      "fields": {
+        "requestId": {
+          "doc": ["Identifier used to correlate the follow-up message with the initiating request."]
+        },
+        "isDefault": {
+          "doc": ["Selects or identifies a default control rather than a scheduled one."]
+        },
+        "controlType": {
+          "doc": ["DER function selected for the operation or associated with the notification."]
+        },
+        "controlId": {
+          "doc": ["Identifier used to select or correlate the DER control."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "GetDERControlResponse": {
+      "doc": [
+        "Reports the outcome of the request; the requested control data is not carried in this",
+        "response.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.29."
+      ],
+      "fields": {
+        "status": {
+          "doc": ["Outcome of the requested operation."]
+        },
+        "statusInfo": {
+          "doc": ["Additional details explaining the status."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "GetDisplayMessagesRequest": {
+    "module_doc": ["GetDisplayMessages"],
+    "module": "get_display_message",
+    "doc": ["GetDisplayMessagesRequest, sent by the CSMS to the Charging Station."],
+    "fields": {
+      "priority": {
+        "doc": [
+          "If provided the Charging Station shall returnDisplay Messages with the given priority",
+          "only"
+        ]
+      },
+      "state": {
+        "doc": [
+          "If provided the Charging Station shall returnDisplay Messages with the given state",
+          "only."
+        ]
+      }
+    }
+  },
+  "GetDisplayMessagesResponse": {
+    "module": "get_display_message",
+    "doc": [
+      "GetDisplayMessagesResponse, sent by the Charging Station to the CSMS in response to a",
+      "GetDisplayMessagesRequest."
+    ],
+    "fields": {
+      "status": {
+        "doc": [
+          "Indicates if the Charging Station has DisplayMessages that match the request criteria",
+          "in theGetDisplayMessagesRequest"
+        ]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information"]
+      }
+    }
+  },
+  "GetInstalledCertificateIdsRequest": {
+    "module_doc": ["GetInstalledCertificateIds"],
+    "doc": [
+      "Used by the CSMS to request an overview of the installed certificates on a Charging",
+      "Station."
+    ]
+  },
+  "GetInstalledCertificateIdsResponse": {
+    "doc": ["Response to a GetInstalledCertificateIDsRequest."],
+    "fields": {
+      "status": {
+        "doc": ["Charging Station indicates if it can process therequest"]
+      },
+      "certificateHashDataChain": {
+        "doc": [
+          "The Charging Station includes the Certificateinformation for each available",
+          "certificate."
+        ]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information."]
+      }
+    }
+  },
+  "GetLocalListVersionRequest": {
+    "module_doc": ["GetLocalListVersion"],
+    "doc": [
+      "GetLocalListVersionRequest, sent by the CSMS to the Charging Station. No fields are",
+      "defined."
+    ]
+  },
+  "GetLocalListVersionResponse": {
+    "doc": [
+      "GetLocalListVersionResponse, sent by the Charging Station to CSMS in response to a",
+      "GetLocalListVersionRequest."
+    ]
+  },
+  "GetLogRequest": {
+    "module_doc": ["GetLog"],
+    "doc": ["GetLogRequest, sent by the CSMS to the Charging Station."],
+    "fields": {
+      "logType": {
+        "doc": ["This contains the type of log file that theCharging Station should send"]
+      },
+      "log": {
+        "doc": [
+          "This field specifies the requested log and thelocation to which the log should be",
+          "sent."
+        ]
+      }
+    }
+  },
+  "GetLogResponse": {
+    "fields": {
+      "filename": {
+        "validate": true
+      },
+      "status": {
+        "doc": ["This field indicates whether the ChargingStation was able to accept the request."]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information."]
+      }
+    },
+    "doc": [
+      "GetLogResponse, sent by the Charging Station to the CSMS in response to a",
+      "GetLogRequest."
+    ]
+  },
+  "GetMonitoringReportRequest": {
+    "module_doc": ["GetMonitoringReport"],
+    "doc": ["GetMonitoringReportRequest, sent by the CSMS to the Charging Station."],
+    "fields": {
+      "componentVariable": {
+        "doc": [
+          "This field specifies the components andvariables for which a monitoring report is",
+          "requested."
+        ]
+      }
+    }
+  },
+  "GetMonitoringReportResponse": {
+    "doc": ["GetMonitoringReportResponse, sent by the Charging Station to the CSMS."],
+    "fields": {
+      "status": {
+        "doc": ["This field indicates whether the ChargingStation was able to accept the request."]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information."]
+      }
+    }
+  },
+    "GetPeriodicEventStreamRequest": {
+      "module_doc": [
+        "Queries the configuration of currently open periodic monitoring streams.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.35."
+      ],
+      "doc": [
+        "Requests the list of open periodic streams. There are no message-specific request",
+        "fields.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.35."
+      ],
+      "fields": {
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "GetPeriodicEventStreamResponse": {
+      "doc": [
+        "Returns the stable configuration of the open streams, not their readings.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.35."
+      ],
+      "fields": {
+        "constantStreamData": {
+          "doc": ["Configuration records for the streams that are currently open."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "GetReportRequest": {
+    "module_doc": ["GetReport"],
+    "fields": {
+      "componentCriteria": {
+        "validate": true
+      },
+      "componentVariable": {
+        "doc": ["This field specifies the components andvariables for which a report is requested."]
+      }
+    },
+    "doc": ["GetReportRequest, sent by the CSMS to the Charging Station."]
+  },
+  "GetReportResponse": {
+    "doc": [
+      "GetReportResponse, sent by the Charging Station to the CSMS in response to a",
+      "GetReportRequest."
+    ],
+    "fields": {
+      "status": {
+        "doc": ["This field indicates whether the ChargingStation was able to accept the request."]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information."]
+      }
+    }
+  },
+    "GetTariffsRequest": {
+      "module_doc": [
+        "Queries tariff assignments for an EVSE.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.37."
+      ],
+      "doc": [
+        "Identifies the EVSE whose tariff assignments are requested.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.37."
+      ],
+      "fields": {
+        "evseId": {
+          "doc": ["Identifier of the EVSE to which this operation applies."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "GetTariffsResponse": {
+      "doc": [
+        "Reports the operation status and returns the available tariff assignments.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.37."
+      ],
+      "fields": {
+        "status": {
+          "doc": ["Outcome of the requested operation."]
+        },
+        "statusInfo": {
+          "doc": ["Additional details explaining the status."]
+        },
+        "tariffAssignments": {
+          "doc": ["Tariffs and the EVSEs or tokens to which they are assigned."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "GetTransactionStatusRequest": {
+    "module_doc": ["GetTransactionStatus"],
+    "doc": [
+      "With this message, the CSMS can ask the Charging Station whether it has",
+      "transaction-related messages waiting to be delivered to the CSMS. When a",
+      "transactionId is provided, only messages for a specific transaction are asked for."
+    ]
+  },
+  "GetTransactionStatusResponse": {
+    "doc": [
+      "This contains the field definition of the GetTransactionStatusResponse PDU sent by",
+      "the Charging Station to the CSMS."
+    ]
+  },
+  "GetVariableResultType": {
+    "fields": {
+      "attributeValue": {
+        "validate": true
+      }
+    }
+  },
+  "GetVariablesRequest": {
+    "module_doc": ["GetVariables"],
+    "doc": ["GetVariablesRequest, sent by the CSMS to the Charging Station."],
+    "fields": {
+      "getVariableData": {
+        "doc": ["List of requested variables."]
+      }
+    }
+  },
+  "GetVariablesResponse": {
+    "doc": [
+      "GetVariablesResponse, sent by the CSMS to the Charging Station in response to",
+      "GetVariablesRequest."
+    ],
+    "fields": {
+      "getVariableResult": {
+        "doc": ["List of requested variables and their values."]
+      }
+    }
+  },
+    "GradientGetType": {
+      "module_doc": [
+        "A reported power ramp setting with its control identifier.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.57."
+      ],
+      "doc": [
+        "A reported power ramp setting with its control identifier.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.57."
+      ],
+      "fields": {
+        "gradient": {
+          "doc": ["Normal ramp setting for changes in power."]
+        },
+        "id": {
+          "doc": ["Identifier of the reported control or referenced monitoring stream."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "GradientType": {
+      "module_doc": [
+        "Defines the normal and soft-start power ramps for a DER resource.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.58."
+      ],
+      "doc": [
+        "Defines the normal and soft-start power ramps for a DER resource.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.58."
+      ],
+      "fields": {
+        "priority": {
+          "doc": ["Relative priority of this control setting, where zero is highest."]
+        },
+        "gradient": {
+          "doc": ["Normal power ramp duration in seconds; zero means not applicable."]
+        },
+        "softGradient": {
+          "doc": ["Soft-start ramp duration in seconds; zero means not applicable."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "GridEventFaultEnumType": {
+      "module_doc": [
+        "Classification of the grid condition associated with a DER alarm.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.50."
+      ],
+      "doc": [
+        "Classification of the grid condition associated with a DER alarm.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.50."
+      ]
+    },
+  "HeartbeatRequest": {
+    "module_doc": ["HeartBeat"],
+    "doc": ["HeartbeatRequest, sent by the Charging Station to the CSMS. No fields are defined."]
+  },
+  "HeartbeatResponse": {
+    "doc": [
+      "HeartbeatResponse, sent by the CSMS to the Charging Station in response to a",
+      "HeartbeatRequest."
+    ]
+  },
+    "HysteresisType": {
+      "module_doc": [
+        "Sets the limits, delay, and ramp for returning to normal operation after a grid",
+        "event.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.59."
+      ],
+      "doc": [
+        "Sets the limits, delay, and ramp for returning to normal operation after a grid",
+        "event.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.59."
+      ],
+      "fields": {
+        "hysteresisHigh": {
+          "doc": ["Upper threshold for returning to normal operation, in the curve's Y unit."]
+        },
+        "hysteresisLow": {
+          "doc": ["Lower threshold for returning to normal operation, in the curve's Y unit."]
+        },
+        "hysteresisDelay": {
+          "doc": ["Time the grid parameter must remain inside the return band, in seconds."]
+        },
+        "hysteresisGradient": {
+          "doc": ["Ramp rate for returning to normal operation, in percent per second."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "InstallCertificateRequest": {
+    "module_doc": ["InstallCertificate"],
+    "fields": {
+      "certificate": {
+        "validate": true
+      },
+      "certificateType": {
+        "doc": ["Indicates the certificate type that is sent."]
+      }
+    },
+    "doc": ["Used by the CSMS to request installation of a certificate on a Charging Station."]
+  },
+  "InstallCertificateResponse": {
+    "doc": ["The response to a InstallCertificateRequest, sent by the Charging Station to the CSMS"],
+    "fields": {
+      "status": {
+        "doc": ["Charging Station indicates if installation wassuccessful."]
+      },
+      "statusInfo": {
+        "doc": ["Detailed status information."]
+      }
+    }
+  },
+  "InstallCertificateUseEnumType": {
+    "default": "CSMSRootCertificate"
+  },
+    "IslandingDetectionEnumType": {
+      "module_doc": [
+        "Identifies the method used to detect operation apart from the utility grid.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.54."
+      ],
+      "doc": [
+        "Identifies the method used to detect operation apart from the utility grid.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.54."
+      ]
+    },
+  "Iso15118EVCertificateStatusEnumType": {
+    "module": "iso15118ev_certificate_status_enum_type"
+  },
+    "LimitAtSoCType": {
+      "module_doc": [
+        "An energy transfer limit associated with a battery state of charge.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.62."
+      ],
+      "doc": [
+        "An energy transfer limit associated with a battery state of charge.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.62."
+      ],
+      "fields": {
+        "soc": {
+          "doc": ["Battery state of charge associated with the transfer limit."]
+        },
+        "limit": {
+          "doc": ["Charging rate limit above this state of charge, in the schedule's charging-rate unit."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "LimitMaxDischargeGetType": {
+      "module_doc": [
+        "A reported maximum-discharge control with its identifier and configuration state.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.63."
+      ],
+      "doc": [
+        "A reported maximum-discharge control with its identifier and configuration state.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.63."
+      ],
+      "fields": {
+        "id": {
+          "doc": ["Identifier of the reported control or referenced monitoring stream."]
+        },
+        "isDefault": {
+          "doc": ["Selects or identifies a default control rather than a scheduled one."]
+        },
+        "isSuperseded": {
+          "doc": ["Whether another control has superseded this reported setting."]
+        },
+        "limitMaxDischarge": {
+          "doc": ["Settings for limiting active power discharged by the resource."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "LimitMaxDischargeType": {
+      "module_doc": [
+        "Caps DER discharge power and configures the response if that limit is exceeded.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.64."
+      ],
+      "doc": [
+        "Caps DER discharge power and configures the response if that limit is exceeded.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.64."
+      ],
+      "fields": {
+        "priority": {
+          "doc": ["Relative priority of this control setting, where zero is highest."]
+        },
+        "pctMaxDischargePower": {
+          "doc": [
+            "Percentage of the EV's rated maximum discharge power above which power monitoring",
+            "activates."
+          ]
+        },
+        "powerMonitoringMustTrip": {
+          "doc": ["Whether exceeding the monitored discharge limit requires a trip."]
+        },
+        "startTime": {
+          "doc": ["Time when the setting or rule becomes active."]
+        },
+        "duration": {
+          "doc": ["Length of the interval or active period, in seconds."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "LogStatusNotificationRequest": {
+    "module_doc": ["LogStatusNotification"],
+    "doc": ["LogStatusNotificationRequest, sent by the Charging Station to the CSMS."],
+    "fields": {
+      "status": {
+        "doc": ["This contains the status of the log upload."]
+      }
+    }
+  },
+  "LogStatusNotificationResponse": {
+    "doc": [
+      "LogStatusNotificationResponse, sent by the CSMS to the Charging Station in response",
+      "to LogStatusNotificationRequest. No message-specific fields are defined."
+    ]
+  },
+  "MeasurandEnumType": {
+    "derives": [
+      "Eq",
+      "Hash"
+    ]
+  },
+  "MessageFormatEnumType": {
+    "default": "UTF8"
+  },
+  "MessagePriorityEnumType": {
+    "default": "NormalCycle"
+  },
+  "MessageStateEnumType": {
+    "default": "Idle"
+  },
+  "MessageTriggerEnumType": {
+    "default": "Heartbeat"
+  },
+  "MeterValuesRequest": {
+    "module_doc": ["MeterValues"],
+    "fields": {
+      "meterValue": {
+        "doc": ["The sampled meter values with timestamps."]
+      }
+    }
+  },
+  "MeterValuesResponse": {
+    "doc": [
+      "Sent by the CSMS to the Charging Station in response to a MeterValuesRequest.",
+      "",
+      "This message is deprecated. This message might be removed in a future version of",
+      "OCPP. It will be replaced by Device Management Monitoring events."
+    ]
+  },
+    "MobilityNeedsModeEnumType": {
+      "module_doc": [
+        "Indicates whether the EV or the station is responsible for meeting the EV's mobility",
+        "needs.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.64."
+      ],
+      "doc": [
+        "Indicates whether the EV or the station is responsible for meeting the EV's mobility",
+        "needs.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.64."
+      ]
+    },
+    "NotifyAllowedEnergyTransferRequest": {
+      "module_doc": [
+        "Updates the energy transfer modes available to an ongoing charging transaction.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.44."
+      ],
+      "doc": [
+        "Replaces the authorized transfer modes for a transaction. The new list can enable",
+        "bidirectional operation or exclude the currently active mode.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.44."
+      ],
+      "fields": {
+        "transactionId": {
+          "doc": ["Identifier of the charging transaction associated with the message."]
+        },
+        "allowedEnergyTransfer": {
+          "doc": ["Energy transfer modes the EV may select for this transaction."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "NotifyAllowedEnergyTransferResponse": {
+      "doc": [
+        "Reports whether the station accepted the updated transfer modes.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.44."
+      ],
+      "fields": {
+        "status": {
+          "doc": ["Outcome of the requested operation."]
+        },
+        "statusInfo": {
+          "doc": ["Additional details explaining the status."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "NotifyAllowedEnergyTransferStatusEnumType": {
+      "module_doc": [
+        "Outcome of updating the allowed energy transfer modes for a transaction.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.69."
+      ],
+      "doc": [
+        "Outcome of updating the allowed energy transfer modes for a transaction.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.69."
+      ]
+    },
+  "NotifyChargingLimitRequest": {
+    "module_doc": ["NotifyChargingLimit"],
+    "doc": [
+      "The message NotifyChargingLimitRequest can be used to communicate a charging limit,",
+      "set by an external system on the Charging Station (Not installed by the CSO via",
+      "SetChargingProfileRequest), to the CSMS."
+    ],
+    "fields": {
+      "chargingLimit": {
+        "doc": ["This contains the source of the charging limitand whether it is grid critical."]
+      },
+      "chargingSchedule": {
+        "doc": [
+          "Contains limits for the available power orcurrent over time, as set by the external",
+          "source."
+        ]
+      }
+    }
+  },
+  "NotifyChargingLimitResponse": {
+    "doc": [
+      "The NotifyChargingLimitResponse message is sent by the CSMS to the Charging Station",
+      "in response to a NotifyChargingLimitRequest. No message-specific fields are defined."
+    ]
+  },
+  "NotifyCustomerInformationRequest": {
+    "doc": [
+      "This contains the field definition of the NotifyCustomerInformationRequest PDU sent",
+      "by the Charging Station to the CSMS."
+    ]
+  },
+  "NotifyCustomerInformationResponse": {
+    "doc": [
+      "The NotifyCustomerInformationResponse message is sent by the CSMS to the Charging",
+      "Station in response to a NotifyCustomerInformationRequest. No message-specific fields",
+      "are defined."
+    ]
+  },
+    "NotifyDERAlarmRequest": {
+      "module_doc": [
+        "Reports the beginning or end of an alarm associated with a DER control.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.47."
+      ],
+      "doc": [
+        "Identifies the control and reports the alarm transition, time, and available fault",
+        "information.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.47."
+      ],
+      "fields": {
+        "controlType": {
+          "doc": ["DER function selected for the operation or associated with the notification."]
+        },
+        "gridEventFault": {
+          "doc": ["Grid event or fault category associated with the alarm."]
+        },
+        "alarmEnded": {
+          "doc": ["True for the end of the alarm; false or absent for its start."]
+        },
+        "timestamp": {
+          "doc": ["Time when the alarm began or ended."]
+        },
+        "extraInfo": {
+          "doc": ["Additional fault information supplied by the EV."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "NotifyDERAlarmResponse": {
+      "doc": [
+        "Acknowledges the DER alarm notification. There are no message-specific response",
+        "fields.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.47."
+      ],
+      "fields": {
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "NotifyDERStartStopRequest": {
+      "module_doc": [
+        "Notifies the CSMS when a DER control becomes active or stops.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.48."
+      ],
+      "doc": [
+        "Reports a control's start or stop time and any other controls it supersedes.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.48."
+      ],
+      "fields": {
+        "controlId": {
+          "doc": ["Identifier used to select or correlate the DER control."]
+        },
+        "started": {
+          "doc": ["True if the control started; false if it stopped."]
+        },
+        "timestamp": {
+          "doc": ["Time when the control started or stopped."]
+        },
+        "supersededIds": {
+          "doc": ["Identifiers of the controls replaced by this control."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "NotifyDERStartStopResponse": {
+      "doc": [
+        "Acknowledges the DER control state notification. There are no message-specific",
+        "response fields.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.48."
+      ],
+      "fields": {
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "NotifyDisplayMessagesRequest": {
+    "doc": [
+      "This contains the field definition of the NotifyDisplayMessagesRequest PDU sent by",
+      "the Charging Station to the CSMS."
+    ]
+  },
+  "NotifyDisplayMessagesResponse": {
+    "doc": [
+      "The NotifyDisplayMessagesResponse message is sent by the CSMS to the Charging Station",
+      "in response to a NotifyDisplayMessagesRequest. No fields are defined."
+    ]
+  },
+  "NotifyEVChargingNeedsRequest": {
+    "module_doc": ["The Charging Station uses this message to communicate the charging needs as calculated by the EV to the CSMS."],
+    "doc": [
+      "The Charging Station uses this message to communicate the charging needs as",
+      "calculated by the EV to the CSMS."
+    ]
+  },
+  "NotifyEVChargingNeedsResponse": {
+    "doc": ["Response to a [`NotifyEVChargingNeedsRequest`]"]
+  },
+  "NotifyEVChargingScheduleRequest": {
+    "doc": [
+      "The Charging Station uses this message to communicate the charging schedule",
+      "negotiated with the EV to the CSMS."
+    ]
+  },
+  "NotifyEVChargingScheduleResponse": {
+    "doc": ["Response to a NotifyEVChargingScheduleRequest message."]
+  },
+  "NotifyEventRequest": {
+    "doc": [
+      "This contains the field definition of the NotifyEventRequest PDU sent by the Charging",
+      "Station to the CSMS."
+    ]
+  },
+  "NotifyEventResponse": {
+    "doc": ["Response to NotifyEventRequest. No fields are defined."]
+  },
+  "NotifyMonitoringReportRequest": {
+    "doc": [
+      "This contains the field definition of the NotifyMonitoringReportRequest PDU sent by",
+      "the Charging Station to the CSMS."
+    ]
+  },
+  "NotifyMonitoringReportResponse": {
+    "doc": [
+      "Response to a NotifyMonitoringReportRequest message. No message-specific fields are",
+      "defined."
+    ]
+  },
+    "NotifyPeriodicEventStream": {
+      "module_doc": [
+        "Carries a batch of periodic monitoring readings as a one-way SEND message with no",
+        "response.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.54."
+      ],
+      "doc": [
+        "Carries a batch of periodic monitoring readings as a one-way SEND message with no",
+        "response.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.54."
+      ],
+      "fields": {
+        "data": {
+          "doc": ["Readings in this batch, with offsets relative to the base timestamp."]
+        },
+        "id": {
+          "doc": ["Identifier of the reported control or referenced monitoring stream."]
+        },
+        "pending": {
+          "doc": ["Number of readings still queued for later transmission."]
+        },
+        "basetime": {
+          "doc": ["Timestamp to which each reading's relative offset is added."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "NotifyPriorityChargingRequest": {
+      "module_doc": [
+        "Reports whether priority charging is in use for an ongoing transaction.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.55."
+      ],
+      "doc": [
+        "Tells the CSMS whether the station has switched to the profile that delivers the",
+        "highest power or current currently available.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.55."
+      ],
+      "fields": {
+        "transactionId": {
+          "doc": ["Identifier of the charging transaction associated with the message."]
+        },
+        "activated": {
+          "doc": ["Whether priority charging is now active."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "NotifyPriorityChargingResponse": {
+      "doc": [
+        "Acknowledges the priority charging notification. There are no message-specific",
+        "response fields.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.55."
+      ],
+      "fields": {
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "NotifyReportRequest": {
+    "doc": [
+      "This contains the field definition of the NotifyReportRequest PDU sent by the",
+      "Charging Station to the CSMS."
+    ]
+  },
+  "NotifyReportResponse": {
+    "doc": ["Response to a NotifyReportRequest message. No fields are defined."]
+  },
+    "NotifySettlementRequest": {
+      "module_doc": [
+        "Exchanges payment settlement information and receipt details for a charging",
+        "transaction.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.57."
+      ],
+      "doc": [
+        "Reports the payment outcome and any available settlement, receipt, and VAT details.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.57."
+      ],
+      "fields": {
+        "transactionId": {
+          "doc": [
+            "Identifier of the charging transaction; it may be empty if payment was cancelled",
+            "before charging began."
+          ]
+        },
+        "pspRef": {
+          "doc": ["Reference assigned by the payment service provider."]
+        },
+        "status": {
+          "doc": ["Outcome of the payment settlement."]
+        },
+        "statusInfo": {
+          "doc": ["Additional details explaining the status."]
+        },
+        "settlementAmount": {
+          "doc": ["Amount settled, or the attempted amount if settlement failed."]
+        },
+        "settlementTime": {
+          "doc": ["Timestamp at which the payment was settled."]
+        },
+        "receiptId": {
+          "doc": ["Identifier of the receipt for the settled payment."]
+        },
+        "receiptUrl": {
+          "doc": ["URL from which the receipt can be retrieved."]
+        },
+        "vatCompany": {
+          "doc": ["Company details to associate with the VAT information on the receipt."]
+        },
+        "vatNumber": {
+          "doc": ["VAT registration number provided for the validation or receipt."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "NotifySettlementResponse": {
+      "doc": [
+        "Returns receipt identifiers or a retrieval URL when available.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.57."
+      ],
+      "fields": {
+        "receiptUrl": {
+          "doc": ["URL from which the receipt can be retrieved."]
+        },
+        "receiptId": {
+          "doc": ["Identifier of the receipt for the settled payment."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "NotifyWebPaymentStartedRequest": {
+      "module_doc": [
+        "Signals that a web payment attempt has started for an EVSE.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.58."
+      ],
+      "doc": [
+        "Identifies the EVSE and how long a result from the web payment flow is expected.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.58."
+      ],
+      "fields": {
+        "evseId": {
+          "doc": ["Identifier of the EVSE to which this operation applies."]
+        },
+        "timeout": {
+          "doc": ["Seconds after which a web payment result is no longer expected."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "NotifyWebPaymentStartedResponse": {
+      "doc": [
+        "Acknowledges the start notification. There are no message-specific response fields.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.58."
+      ],
+      "fields": {
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "OCPPVersionEnumType": {
+    "default": "OCPP20"
+  },
+  "OCSPRequestDataType": {
+    "fields": {
+      "issuerNameHash": {
+        "validate": true
+      },
+      "issuerKeyHash": {
+        "validate": true
+      },
+      "serialNumber": {
+        "validate": true
+      },
+      "responderURL": {
+        "validate": true
+      }
+    }
+  },
+    "OpenPeriodicEventStreamRequest": {
+      "module_doc": [
+        "Opens a stream that delivers periodic readings from a configured variable monitor.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.59."
+      ],
+      "doc": [
+        "Provides the stream identifier, monitor, and requested batching settings.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.59."
+      ],
+      "fields": {
+        "constantStreamData": {
+          "doc": ["Configuration of the periodic stream, independent of individual readings."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "OpenPeriodicEventStreamResponse": {
+      "doc": [
+        "Reports whether the periodic stream was opened.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.59."
+      ],
+      "fields": {
+        "status": {
+          "doc": ["Outcome of the requested operation."]
+        },
+        "statusInfo": {
+          "doc": ["Additional details explaining the status."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "OperationModeEnumType": {
+      "module_doc": [
+        "Selects how charging or discharging is controlled during a schedule period, including",
+        "setpoint, frequency, and load-balancing modes.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.75."
+      ],
+      "doc": [
+        "Selects how charging or discharging is controlled during a schedule period, including",
+        "setpoint, frequency, and load-balancing modes.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.75."
+      ]
+    },
+  "OperationalStatusEnumType": {
+    "default": "Operative"
+  },
+    "OverstayRuleListType": {
+      "module_doc": [
+        "Overstay pricing rules and the conditions that start the overstay period.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.73."
+      ],
+      "doc": [
+        "Overstay pricing rules and the conditions that start the overstay period.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.73."
+      ],
+      "fields": {
+        "overstayPowerThreshold": {
+          "doc": ["Charging power threshold used to determine when overstay conditions begin."]
+        },
+        "overstayRule": {
+          "doc": ["Successive pricing rules within the overstay period."]
+        },
+        "overstayTimeThreshold": {
+          "doc": ["Time threshold used to determine when overstay conditions begin."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "OverstayRuleType": {
+      "module_doc": [
+        "An overstay fee that takes effect at a specified point in the overstay period.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.74."
+      ],
+      "doc": [
+        "An overstay fee that takes effect at a specified point in the overstay period.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.74."
+      ],
+      "fields": {
+        "overstayFee": {
+          "doc": ["Fee applied under this rule during an overstay."]
+        },
+        "overstayRuleDescription": {
+          "doc": ["Human-readable explanation of the overstay charge."]
+        },
+        "startTime": {
+          "doc": ["Time when the setting or rule becomes active."]
+        },
+        "overstayFeePeriod": {
+          "doc": ["Period used to apply the overstay fee, in seconds."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "PaymentStatusEnumType": {
+      "module_doc": [
+        "Payment outcome associated with a settlement notification.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.76."
+      ],
+      "doc": [
+        "Payment outcome associated with a settlement notification.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.76."
+      ]
+    },
+    "PeriodicEventStreamParamsType": {
+      "module_doc": [
+        "Controls when a periodic stream sends a batch and how many values it groups together.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.75."
+      ],
+      "doc": [
+        "Controls when a periodic stream sends a batch and how many values it groups together.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.75."
+      ],
+      "fields": {
+        "interval": {
+          "doc": ["Reporting interval for the stream, in seconds."]
+        },
+        "values": {
+          "doc": ["Number of readings grouped together for transmission."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "PowerDuringCessationEnumType": {
+      "module_doc": [
+        "Chooses how a DER device handles power while temporarily ceasing normal operation.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.78."
+      ],
+      "doc": [
+        "Chooses how a DER device handles power while temporarily ceasing normal operation.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.78."
+      ]
+    },
+    "PreconditioningStatusEnumType": {
+      "module_doc": [
+        "Indicates whether the EV is ready, not ready, still preconditioning, or in an unknown",
+        "state.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.79."
+      ],
+      "doc": [
+        "Indicates whether the EV is ready, not ready, still preconditioning, or in an unknown",
+        "state.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.79."
+      ]
+    },
+    "PriceLevelScheduleEntryType": {
+      "module_doc": [
+        "One duration at a specified relative price level.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.76."
+      ],
+      "doc": [
+        "One duration at a specified relative price level.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.76."
+      ],
+      "fields": {
+        "duration": {
+          "doc": ["Length of the interval or active period, in seconds."]
+        },
+        "priceLevel": {
+          "doc": ["Relative price level that applies during this interval."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "PriceLevelScheduleType": {
+      "module_doc": [
+        "A time-anchored schedule of relative prices rather than monetary amounts.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.77."
+      ],
+      "doc": [
+        "A time-anchored schedule of relative prices rather than monetary amounts.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.77."
+      ],
+      "fields": {
+        "priceLevelScheduleEntries": {
+          "doc": ["Relative price levels in schedule order, each with a duration."]
+        },
+        "timeAnchor": {
+          "doc": ["Absolute time from which the schedule's intervals are measured."]
+        },
+        "priceScheduleId": {
+          "doc": ["Identifier of the relative price schedule."]
+        },
+        "priceScheduleDescription": {
+          "doc": ["Human-readable explanation of the price schedule."]
+        },
+        "numberOfPriceLevels": {
+          "doc": ["Number of distinct levels available in the relative price schedule."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "PriceRuleStackType": {
+      "module_doc": [
+        "A group of power-dependent pricing rules that applies during one schedule interval.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.78."
+      ],
+      "doc": [
+        "A group of power-dependent pricing rules that applies during one schedule interval.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.78."
+      ],
+      "fields": {
+        "duration": {
+          "doc": ["Length of the interval or active period, in seconds."]
+        },
+        "priceRule": {
+          "doc": ["Power-dependent prices for this time interval."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "PriceRuleType": {
+      "module_doc": [
+        "Energy and parking charges and energy-mix information for a band of charging power.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.79."
+      ],
+      "doc": [
+        "Energy and parking charges and energy-mix information for a band of charging power.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.79."
+      ],
+      "fields": {
+        "parkingFeePeriod": {
+          "doc": ["Duration of the fee interval for parking, in seconds."]
+        },
+        "carbonDioxideEmission": {
+          "doc": ["Carbon intensity of the energy, in grams of CO2 per kWh."]
+        },
+        "renewableGenerationPercentage": {
+          "doc": ["Percentage of the energy supplied from renewable generation."]
+        },
+        "energyFee": {
+          "doc": ["Fee for energy in the matching power band."]
+        },
+        "parkingFee": {
+          "doc": ["Charge for the applicable parking interval."]
+        },
+        "powerRangeStart": {
+          "doc": ["Lower power boundary of the price band."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "PriceType": {
+      "module_doc": [
+        "A monetary amount before and after tax, with an optional tax breakdown.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.80."
+      ],
+      "doc": [
+        "A monetary amount before and after tax, with an optional tax breakdown.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.80."
+      ],
+      "fields": {
+        "exclTax": {
+          "doc": ["Monetary amount before tax."]
+        },
+        "inclTax": {
+          "doc": ["Monetary amount after tax."]
+        },
+        "taxRates": {
+          "doc": ["Individual tax rates that apply to this price or group of price rules."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "PriorityChargingStatusEnumType": {
+      "module_doc": [
+        "Outcome of a request to change priority charging for a transaction.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.80."
+      ],
+      "doc": [
+        "Outcome of a request to change priority charging for a transaction.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.80."
+      ]
+    },
+  "PublishFirmwareRequest": {
+    "doc": [
+      "This contains the field definition of the PublishFirmwareRequest PDU sent by the CSMS",
+      "to the Local Controller."
+    ]
+  },
+  "PublishFirmwareResponse": {
+    "doc": [
+      "This contains the field definition of the PublishFirmwareResponse PDU sent by the",
+      "Local Controller to the CSMS in response to a PublishFirmwareRequest."
+    ]
+  },
+  "PublishFirmwareStatusNotificationRequest": {
+    "doc": [
+      "This contains the field definition of the PublishFirmwareStatusNotificationRequest",
+      "PDU sent by the Charging Station to the CSMS."
+    ]
+  },
+  "PublishFirmwareStatusNotificationResponse": {
+    "doc": [
+      "This contains the field definition of the PublishFirmwareStatusNotificationResponse",
+      "PDU sent by the CSMS to the Charging station in response to a",
+      "PublishFirmwareStatusNotificationRequest."
+    ]
+  },
+    "PullDynamicScheduleUpdateRequest": {
+      "module_doc": [
+        "Fetches an update to a dynamic charging profile from the CSMS.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.62."
+      ],
+      "doc": [
+        "Identifies the active profile for which the station wants updated limits or",
+        "setpoints.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.62."
+      ],
+      "fields": {
+        "chargingProfileId": {
+          "doc": ["Identifier of the charging profile whose dynamic schedule is being updated."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "PullDynamicScheduleUpdateResponse": {
+      "doc": [
+        "Reports the outcome and returns the new schedule settings when available.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.62."
+      ],
+      "fields": {
+        "scheduleUpdate": {
+          "doc": ["New limits or power setpoints for the dynamic schedule."]
+        },
+        "status": {
+          "doc": ["Outcome of the requested operation."]
+        },
+        "statusInfo": {
+          "doc": ["Additional details explaining the status."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "RationalNumberType": {
+      "module_doc": [
+        "Represents a decimal quantity as an integer coefficient multiplied by ten to a signed",
+        "exponent.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.81."
+      ],
+      "doc": [
+        "Represents a decimal quantity as an integer coefficient multiplied by ten to a signed",
+        "exponent.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.81."
+      ],
+      "fields": {
+        "exponent": {
+          "doc": ["Signed power of ten applied to the stored coefficient."]
+        },
+        "value": {
+          "doc": ["Integer coefficient multiplied by ten to the supplied exponent."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "ReactivePowerParamsType": {
+      "module_doc": [
+        "Reference-voltage settings used by a volt-var curve.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.82."
+      ],
+      "doc": [
+        "Reference-voltage settings used by a volt-var curve.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.82."
+      ],
+      "fields": {
+        "vRef": {
+          "doc": ["Reference-voltage adjustment for a volt-var curve, expressed as a percentage."]
+        },
+        "autonomousVRefEnable": {
+          "doc": ["Enables automatic adjustment of the volt-var reference voltage."]
+        },
+        "autonomousVRefTimeConstant": {
+          "doc": ["Time constant for automatic reference-voltage adjustment."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "ReasonEnumType": {
+    "default": "Other"
+  },
+  "ReportBaseEnumType": {
+    "default": "FullInventory"
+  },
+  "ReportChargingProfilesRequest": {
+    "doc": [
+      "Reports charging profiles installed in the Charging Station, as requested via a",
+      "GetChargingProfilesRequest message. The charging profile report can be split over",
+      "multiple ReportChargingProfilesRequest messages, this can be because charging",
+      "profiles for different charging sources need to be reported, or because there is just",
+      "to much data for one message."
+    ]
+  },
+  "ReportChargingProfilesResponse": {
+    "doc": [
+      "The ReportChargingProfilesResponse message is sent by the CSMS to the Charging",
+      "Station in response to a ReportChargingProfilesRequest. No fields are defined."
+    ]
+  },
+    "ReportDERControlRequest": {
+      "module_doc": [
+        "Returns DER control settings in response to a GetDERControl request.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.64."
+      ],
+      "doc": [
+        "Reports the requested settings and indicates whether further report messages follow.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.64."
+      ],
+      "fields": {
+        "curve": {
+          "doc": ["Parameters and data points of the DER control curve."]
+        },
+        "enterService": {
+          "doc": ["Settings for returning the resource to service."]
+        },
+        "fixedPFAbsorb": {
+          "doc": ["Fixed power-factor settings for absorbing reactive power."]
+        },
+        "fixedPFInject": {
+          "doc": ["Fixed power-factor settings for injecting reactive power."]
+        },
+        "fixedVar": {
+          "doc": ["Fixed reactive-power setpoint and related settings."]
+        },
+        "freqDroop": {
+          "doc": ["Frequency thresholds and droop characteristics for active power control."]
+        },
+        "gradient": {
+          "doc": ["Normal ramp setting for changes in power."]
+        },
+        "limitMaxDischarge": {
+          "doc": ["Settings for limiting active power discharged by the resource."]
+        },
+        "requestId": {
+          "doc": ["Identifier used to correlate the follow-up message with the initiating request."]
+        },
+        "tbc": {
+          "doc": ["True if further report messages for this request are expected."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "ReportDERControlResponse": {
+      "doc": [
+        "Acknowledges the DER configuration report. There are no message-specific response",
+        "fields.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.64."
+      ],
+      "fields": {
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "RequestBatterySwapRequest": {
+      "module_doc": [
+        "Asks a station to initiate a battery swap and identifies the user for authorization.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.65."
+      ],
+      "doc": [
+        "Supplies the authorization token and the identifier used to correlate resulting swap",
+        "events.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.65."
+      ],
+      "fields": {
+        "idToken": {
+          "doc": ["Token used to authorize the battery swap."]
+        },
+        "requestId": {
+          "doc": ["Identifier used to correlate the follow-up message with the initiating request."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "RequestBatterySwapResponse": {
+      "doc": [
+        "Reports whether the station accepted the swap request.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.65."
+      ],
+      "fields": {
+        "status": {
+          "doc": ["Outcome of the requested operation."]
+        },
+        "statusInfo": {
+          "doc": ["Additional details explaining the status."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "RequestStartTransactionRequest": {
+    "doc": [
+      "This contains the field definitions of the RequestStartTransactionRequest PDU sent to",
+      "Charging Station by CSMS."
+    ]
+  },
+  "RequestStartTransactionResponse": {
+    "doc": [
+      "This contains the field definitions of the RequestStartTransactionResponse PDU sent",
+      "from Charging Station to CSMS."
+    ]
+  },
+  "RequestStopTransactionRequest": {
+    "doc": [
+      "This contains the field definitions of the RequestStopTransactionRequest PDU sent to",
+      "Charging Station by CSMS."
+    ]
+  },
+  "RequestStopTransactionResponse": {
+    "doc": [
+      "This contains the field definitions of the RequestStopTransactionResponse PDU sent",
+      "from Charging Station to CSMS."
+    ]
+  },
+  "ReservationStatusUpdateRequest": {
+    "doc": [
+      "This contains the field definition of the ReservationStatusUpdateRequest PDU sent by",
+      "the Charging Station to the CSMS."
+    ]
+  },
+  "ReservationStatusUpdateResponse": {
+    "doc": [
+      "This contains the field definition of the ReservationStatusUpdateResponse PDU sent by",
+      "the CSMS to the Charging Station in response to a ReservationStatusUpdateRequest. No",
+      "fields are defined."
+    ]
+  },
+  "ReserveNowRequest": {
+    "doc": [
+      "This contains the field definitions of the ReserveNowRequest PDU sent to Charging",
+      "Station by CSMS."
+    ]
+  },
+  "ReserveNowResponse": {
+    "doc": [
+      "This contains the field definition of the ReserveNowResponse PDU sent by the Charging",
+      "Station to the CSMS in response toReserveNowRequest PDU."
+    ]
+  },
+  "ResetEnumType": {
+    "default": "OnIdle"
+  },
+  "ResetRequest": {
+    "fields": {
+      "type": {
+        "name": "request_type"
+      }
+    },
+    "doc": [
+      "This contains the field definition of the ResetRequest PDU sent by the CSMS to the",
+      "Charging Station."
+    ]
+  },
+  "ResetResponse": {
+    "doc": [
+      "This contains the field definition of the ResetResponse PDU sent by the Charging",
+      "Station to the CSMS in response to ResetRequest."
+    ]
+  },
+  "SalesTariffType": {
+    "fields": {
+      "salesTariffEntry": {
+        "validate": true
+      }
+    }
+  },
+  "SecurityEventNotificationRequest": {
+    "doc": ["Sent by the Charging Station to the CSMS in case of a security event."]
+  },
+  "SecurityEventNotificationResponse": {
+    "doc": [
+      "Sent by the CSMS to the Charging Station to confirm the receipt of a",
+      "SecurityEventNotificationRequest message. No fields are defined."
+    ]
+  },
+  "SendLocalListRequest": {
+    "doc": [
+      "This contains the field definition of the SendLocalListRequest PDU sent by the CSMS",
+      "to the Charging Station. If no (empty) local_authorization_list is given and the",
+      "updateType is Full, all IdTokens are removed from the list. Requesting a Differential",
+      "update without or with empty local_authorization_list will have no effect on the",
+      "list. All IdTokens in the local_authorization_list MUST be unique, no duplicate",
+      "values are allowed."
+    ]
+  },
+  "SendLocalListResponse": {
+    "doc": ["Reports whether the Charging Station processed the [`SendLocalListRequest`]."]
+  },
+  "SetChargingProfileRequest": {
+    "doc": [
+      "This contains the field definition of the SetChargingProfileRequest PDU sent by the",
+      "CSMS to the Charging Station. The CSMS uses this message to send charging profiles to",
+      "a Charging Station."
+    ]
+  },
+  "SetChargingProfileResponse": {
+    "doc": [
+      "This contains the field definition of the SetChargingProfileResponse PDU sent by the",
+      "Charging Station to the CSMS in response to SetChargingProfileRequest PDU."
+    ]
+  },
+    "SetDERControlRequest": {
+      "module_doc": [
+        "Installs or updates a default or scheduled distributed energy resource control.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.75."
+      ],
+      "doc": [
+        "Identifies the control to configure and carries the settings for the selected",
+        "function.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.75."
+      ],
+      "fields": {
+        "isDefault": {
+          "doc": ["Selects or identifies a default control rather than a scheduled one."]
+        },
+        "controlId": {
+          "doc": ["Identifier used to select or correlate the DER control."]
+        },
+        "controlType": {
+          "doc": ["DER function selected for the operation or associated with the notification."]
+        },
+        "curve": {
+          "doc": ["Parameters and data points of the DER control curve."]
+        },
+        "enterService": {
+          "doc": ["Settings for returning the resource to service."]
+        },
+        "fixedPFAbsorb": {
+          "doc": ["Fixed power-factor settings for absorbing reactive power."]
+        },
+        "fixedPFInject": {
+          "doc": ["Fixed power-factor settings for injecting reactive power."]
+        },
+        "fixedVar": {
+          "doc": ["Fixed reactive-power setpoint and related settings."]
+        },
+        "freqDroop": {
+          "doc": ["Frequency thresholds and droop characteristics for active power control."]
+        },
+        "gradient": {
+          "doc": ["Normal ramp setting for changes in power."]
+        },
+        "limitMaxDischarge": {
+          "doc": ["Settings for limiting active power discharged by the resource."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "SetDERControlResponse": {
+      "doc": [
+        "Reports whether configuration succeeded and which existing controls were superseded.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.75."
+      ],
+      "fields": {
+        "status": {
+          "doc": ["Outcome of the requested operation."]
+        },
+        "statusInfo": {
+          "doc": ["Additional details explaining the status."]
+        },
+        "supersededIds": {
+          "doc": ["Identifiers of the controls replaced by this control."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "SetDefaultTariffRequest": {
+      "module_doc": [
+        "Configures the default tariff for an EVSE.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.74."
+      ],
+      "doc": [
+        "Supplies the tariff to use by default for the selected EVSE.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.74."
+      ],
+      "fields": {
+        "evseId": {
+          "doc": ["Identifier of the EVSE to which this operation applies."]
+        },
+        "tariff": {
+          "doc": ["Tariff to install or apply."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "SetDefaultTariffResponse": {
+      "doc": [
+        "Reports whether the new default tariff was accepted.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.74."
+      ],
+      "fields": {
+        "status": {
+          "doc": ["Outcome of the requested operation."]
+        },
+        "statusInfo": {
+          "doc": ["Additional details explaining the status."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "SetDisplayMessageRequest": {
+    "doc": [
+      "This contains the field definition of the SetDisplayMessageRequest PDU sent by the CSMS to the Charging Station. The CSMS asks the Charging Station to configure a new display message that the Charging Station will display (in the future). See also O01 - Set Display Message, O02 - Set Display Message for Transaction and O06 - Replace Display Message"
+    ]
+  },
+  "SetDisplayMessageResponse": {
+    "doc": [
+      "This contains the field definition of the SetDisplayMessageResponse PDU sent by the",
+      "Charging Station to the CSMS in a response to a SetDisplayMessageRequest. See also",
+      "O01 - Set Display Message, O02 - Set Display Message for Transaction and O06 -",
+      "Replace Display Message"
+    ]
+  },
+  "SetMonitoringBaseRequest": {
+    "doc": [
+      "This contains the field definition of the SetMonitoringBaseRequest PDU sent by the",
+      "CSMS to the Charging Station."
+    ]
+  },
+  "SetMonitoringBaseResponse": {
+    "doc": [
+      "This contains the field definition of the SetMonitoringBaseResponse PDU sent by the",
+      "Charging Station to the CSMS in response to a SetMonitoringBaseRequest."
+    ]
+  },
+  "SetMonitoringLevelRequest": {
+    "doc": [
+      "This contains the field definition of the SetMonitoringLevelRequest PDU sent by the",
+      "CSMS to the Charging Station."
+    ]
+  },
+  "SetMonitoringLevelResponse": {
+    "doc": [
+      "This contains the field definition of the SetMonitoringLevelResponse PDU sent by the",
+      "Charging Station to the CSMS in response to a SetMonitoringLevelRequest."
+    ]
+  },
+  "SetNetworkProfileRequest": {
+    "doc": [
+      "With this message the CSMS gains the ability to configure the connection data (e.g.",
+      "CSMS URL, OCPP version, APN, etc) on a Charging Station."
+    ]
+  },
+  "SetNetworkProfileResponse": {
+    "doc": [
+      "This contains the field definition of the SetNetworkProfileResponse PDU sent by the",
+      "Charging Station to the CSMS in response to a SetNetworkProfileRequest."
+    ]
+  },
+  "SetVariableMonitoringRequest": {
+    "doc": [
+      "This contains the field definition of the SetVariableMonitoringRequest PDU sent by",
+      "the CSMS to the Charging Station."
+    ]
+  },
+  "SetVariableMonitoringResponse": {
+    "doc": [
+      "This contains the field definition of the SetVariableMonitoringResponse PDU sent by",
+      "the Charging Station to the CSMS in response to a SetVariableMonitoringRequest."
+    ]
+  },
+  "SetVariablesRequest": {
+    "doc": [
+      "This contains the field definition of the SetVariablesRequest PDU sent by the CSMS to",
+      "the Charging Station."
+    ]
+  },
+  "SetVariablesResponse": {
+    "doc": [
+      "This contains the field definition of the SetVariablesResponse PDU sent by the",
+      "Charging Station to the CSMS in response to a SetVariablesRequest."
+    ]
+  },
+  "SignCertificateRequest": {
+    "doc": [
+      "Sent by the Charging Station to the CSMS to request that the Certificate Authority",
+      "signs the public key into a certificate."
+    ]
+  },
+  "SignCertificateResponse": {
+    "doc": [
+      "Sent by the CSMS to the Charging Station in response to the SignCertificateRequest",
+      "message."
+    ]
+  },
+  "StatusNotificationRequest": {
+    "doc": ["Reports a connector's status from the Charging Station to the CSMS."]
+  },
+  "StatusNotificationResponse": {
+    "doc": [
+      "This contains the field definition of StatusNotificationResponse sent by the CSMS to",
+      "the Charging Station in response to a StatusNotificationRequest. This message is",
+      "deprecated. This message might be removed in a future version of OCPP. It will be",
+      "replaced by Device Management Monitoring events."
+    ]
+  },
+    "StreamDataElementType": {
+      "module_doc": [
+        "An individual streamed reading represented by a time offset and a value.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.94."
+      ],
+      "doc": [
+        "An individual streamed reading represented by a time offset and a value.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.94."
+      ],
+      "fields": {
+        "t": {
+          "doc": ["Time offset of the reading from the message's base timestamp."]
+        },
+        "v": {
+          "doc": ["Value recorded for this reading."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "TariffAssignmentType": {
+      "module_doc": [
+        "Describes where and when a tariff applies, including any EVSE or token restrictions.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.95."
+      ],
+      "doc": [
+        "Describes where and when a tariff applies, including any EVSE or token restrictions.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.95."
+      ],
+      "fields": {
+        "tariffId": {
+          "doc": ["Identifier of the tariff associated with this entry."]
+        },
+        "tariffKind": {
+          "doc": ["Whether the assignment is a default or driver-specific tariff."]
+        },
+        "validFrom": {
+          "doc": ["Time when the tariff or assignment starts to apply."]
+        },
+        "evseIds": {
+          "doc": ["EVSEs covered by this tariff assignment."]
+        },
+        "idTokens": {
+          "doc": ["Tokens whose users are covered by this tariff assignment."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "TariffChangeStatusEnumType": {
+      "module_doc": [
+        "Outcome of changing the tariff for a transaction.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.96."
+      ],
+      "doc": [
+        "Outcome of changing the tariff for a transaction.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.96."
+      ]
+    },
+    "TariffClearStatusEnumType": {
+      "module_doc": [
+        "Outcome of clearing an individual tariff.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.97."
+      ],
+      "doc": [
+        "Outcome of clearing an individual tariff.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.97."
+      ]
+    },
+    "TariffConditionsFixedType": {
+      "module_doc": [
+        "Calendar, EVSE, and payment criteria that govern when a fixed fee applies.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.96."
+      ],
+      "doc": [
+        "Calendar, EVSE, and payment criteria that govern when a fixed fee applies.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.96."
+      ],
+      "fields": {
+        "startTimeOfDay": {
+          "doc": ["Local start time in `HH:MM`, using a 24-hour clock."]
+        },
+        "endTimeOfDay": {
+          "doc": ["Local end time in `HH:MM`; an earlier end than start crosses midnight."]
+        },
+        "dayOfWeek": {
+          "doc": ["Local weekdays on which this tariff condition applies."]
+        },
+        "validFromDate": {
+          "doc": ["First local date on which the conditions apply, in `YYYY-MM-DD` form."]
+        },
+        "validToDate": {
+          "doc": ["First local date on which the conditions no longer apply, in `YYYY-MM-DD` form."]
+        },
+        "evseKind": {
+          "doc": ["EVSE category that must match for this tariff condition to apply."]
+        },
+        "paymentBrand": {
+          "doc": ["Payment brands for which the fixed fee applies."]
+        },
+        "paymentRecognition": {
+          "doc": ["Payment recognition methods for which the fixed fee applies."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "TariffConditionsType": {
+      "module_doc": [
+        "Calendar, EVSE, usage, and duration criteria for an energy or time-based tariff.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.97."
+      ],
+      "doc": [
+        "Calendar, EVSE, usage, and duration criteria for an energy or time-based tariff.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.97."
+      ],
+      "fields": {
+        "startTimeOfDay": {
+          "doc": ["Local start time in `HH:MM`, using a 24-hour clock."]
+        },
+        "endTimeOfDay": {
+          "doc": ["Local end time in `HH:MM`; an earlier end than start crosses midnight."]
+        },
+        "dayOfWeek": {
+          "doc": ["Local weekdays on which this tariff condition applies."]
+        },
+        "validFromDate": {
+          "doc": ["First local date on which the conditions apply, in `YYYY-MM-DD` form."]
+        },
+        "validToDate": {
+          "doc": ["First local date on which the conditions no longer apply, in `YYYY-MM-DD` form."]
+        },
+        "evseKind": {
+          "doc": ["EVSE category that must match for this tariff condition to apply."]
+        },
+        "minEnergy": {
+          "doc": ["Inclusive lower bound on consumed energy, in Wh, for the price to apply."]
+        },
+        "maxEnergy": {
+          "doc": ["Exclusive upper bound on consumed energy, in Wh, for the price to apply."]
+        },
+        "minCurrent": {
+          "doc": [
+            "Inclusive lower bound on total current across phases, in amperes, for the price to",
+            "apply."
+          ]
+        },
+        "maxCurrent": {
+          "doc": [
+            "Exclusive upper bound on total current across phases, in amperes, for the price to",
+            "apply."
+          ]
+        },
+        "minPower": {
+          "doc": ["Inclusive lower bound on charging power, in watts, for the price to apply."]
+        },
+        "maxPower": {
+          "doc": ["Exclusive upper bound on charging power, in watts, for the price to apply."]
+        },
+        "minTime": {
+          "doc": ["Inclusive lower bound on charging plus idle time, in seconds, for the price to apply."]
+        },
+        "maxTime": {
+          "doc": ["Exclusive upper bound on charging plus idle time, in seconds, for the price to apply."]
+        },
+        "minChargingTime": {
+          "doc": ["Inclusive lower bound on charging time, in seconds, for the price to apply."]
+        },
+        "maxChargingTime": {
+          "doc": ["Exclusive upper bound on charging time, in seconds, for the price to apply."]
+        },
+        "minIdleTime": {
+          "doc": ["Inclusive lower bound on idle time, in seconds, for the price to apply."]
+        },
+        "maxIdleTime": {
+          "doc": ["Exclusive upper bound on idle time, in seconds, for the price to apply."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "TariffCostEnumType": {
+      "module_doc": [
+        "Classification of a reported transaction cost.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.98."
+      ],
+      "doc": [
+        "Classification of a reported transaction cost.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.98."
+      ]
+    },
+    "TariffEnergyPriceType": {
+      "module_doc": [
+        "A price per kilowatt-hour and the conditions for that price.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.98."
+      ],
+      "doc": [
+        "A price per kilowatt-hour and the conditions for that price.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.98."
+      ],
+      "fields": {
+        "priceKwh": {
+          "doc": ["Charge per kilowatt-hour when the conditions are met."]
+        },
+        "conditions": {
+          "doc": ["Conditions that must be met for this price to apply."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "TariffEnergyType": {
+      "module_doc": [
+        "Energy price tiers and the taxes applied to their charges.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.99."
+      ],
+      "doc": [
+        "Energy price tiers and the taxes applied to their charges.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.99."
+      ],
+      "fields": {
+        "prices": {
+          "doc": ["Available price tiers and the conditions for each tier."]
+        },
+        "taxRates": {
+          "doc": ["Individual tax rates that apply to this price or group of price rules."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "TariffFixedPriceType": {
+      "module_doc": [
+        "A flat charge with conditions that determine whether it applies.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.100."
+      ],
+      "doc": [
+        "A flat charge with conditions that determine whether it applies.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.100."
+      ],
+      "fields": {
+        "conditions": {
+          "doc": ["Conditions that must be met for this price to apply."]
+        },
+        "priceFixed": {
+          "doc": ["Flat charge when the fixed-price conditions are met."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "TariffFixedType": {
+      "module_doc": [
+        "Alternatives for a fixed fee and the taxes applied to the selected fee.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.101."
+      ],
+      "doc": [
+        "Alternatives for a fixed fee and the taxes applied to the selected fee.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.101."
+      ],
+      "fields": {
+        "prices": {
+          "doc": ["Available fixed charges and the conditions for each charge."]
+        },
+        "taxRates": {
+          "doc": ["Individual tax rates that apply to this price or group of price rules."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "TariffGetStatusEnumType": {
+      "module_doc": [
+        "Outcome of a tariff lookup request.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.99."
+      ],
+      "doc": [
+        "Outcome of a tariff lookup request.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.99."
+      ]
+    },
+    "TariffKindEnumType": {
+      "module_doc": [
+        "Identifies the scope or role of a tariff assignment.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.100."
+      ],
+      "doc": [
+        "Identifies the scope or role of a tariff assignment.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.100."
+      ]
+    },
+    "TariffSetStatusEnumType": {
+      "module_doc": [
+        "Outcome of a request to set a tariff.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.101."
+      ],
+      "doc": [
+        "Outcome of a request to set a tariff.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §3.101."
+      ]
+    },
+    "TariffTimePriceType": {
+      "module_doc": [
+        "A price per minute and the conditions for that rate.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.102."
+      ],
+      "doc": [
+        "A price per minute and the conditions for that rate.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.102."
+      ],
+      "fields": {
+        "priceMinute": {
+          "doc": ["Charge per minute when the conditions are met."]
+        },
+        "conditions": {
+          "doc": ["Conditions that must be met for this price to apply."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "TariffTimeType": {
+      "module_doc": [
+        "Time-based price tiers and the taxes applied to their charges.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.103."
+      ],
+      "doc": [
+        "Time-based price tiers and the taxes applied to their charges.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.103."
+      ],
+      "fields": {
+        "prices": {
+          "doc": ["Available price tiers and the conditions for each tier."]
+        },
+        "taxRates": {
+          "doc": ["Individual tax rates that apply to this price or group of price rules."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "TariffType": {
+      "module_doc": [
+        "A tariff defines prices for energy, elapsed time, and fixed fees, together with the",
+        "currency and effective time.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.104."
+      ],
+      "doc": [
+        "A tariff defines prices for energy, elapsed time, and fixed fees, together with the",
+        "currency and effective time.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.104."
+      ],
+      "fields": {
+        "tariffId": {
+          "doc": ["Identifier of the tariff associated with this entry."]
+        },
+        "description": {
+          "doc": ["Human-readable description of the tariff."]
+        },
+        "currency": {
+          "doc": ["ISO 4217 code for the currency of monetary amounts."]
+        },
+        "energy": {
+          "doc": ["Rates for energy transferred during charging."]
+        },
+        "validFrom": {
+          "doc": ["Time when the tariff takes effect; if omitted, it applies immediately."]
+        },
+        "chargingTime": {
+          "doc": ["Rates charged for time spent charging."]
+        },
+        "idleTime": {
+          "doc": ["Rates charged for time spent idle."]
+        },
+        "fixedFee": {
+          "doc": ["Flat fee rules for the tariff."]
+        },
+        "reservationTime": {
+          "doc": ["Rates charged for reservation time."]
+        },
+        "reservationFixed": {
+          "doc": ["Flat fee rules for a reservation."]
+        },
+        "minCost": {
+          "doc": ["Minimum total charge under this tariff."]
+        },
+        "maxCost": {
+          "doc": ["Upper monetary limit for the tariff or transaction."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "TaxRateType": {
+      "module_doc": [
+        "A tax percentage and its position in the sequence of applied taxes.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.105."
+      ],
+      "doc": [
+        "A tax percentage and its position in the sequence of applied taxes.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.105."
+      ],
+      "fields": {
+        "type": {
+          "doc": ["Tax category shown on the receipt, such as a federal or state tax."]
+        },
+        "tax": {
+          "doc": ["Tax percentage used for this charge."]
+        },
+        "stack": {
+          "doc": ["Tax order: zero applies to the net price; higher levels include the preceding taxes."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "TaxRuleType": {
+      "module_doc": [
+        "Defines a tax rate and selects the price components to which it applies.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.106."
+      ],
+      "doc": [
+        "Defines a tax rate and selects the price components to which it applies.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.106."
+      ],
+      "fields": {
+        "taxRuleID": {
+          "doc": ["Identifier of the tax rule within the price schedule."]
+        },
+        "taxRuleName": {
+          "doc": ["Human-readable name of the tax."]
+        },
+        "taxIncludedInPrice": {
+          "doc": ["Whether the schedule's quoted price already includes this tax."]
+        },
+        "appliesToEnergyFee": {
+          "doc": ["Whether this tax is charged on energy fees."]
+        },
+        "appliesToParkingFee": {
+          "doc": ["Whether this tax is charged on parking fees."]
+        },
+        "appliesToOverstayFee": {
+          "doc": ["Whether this tax is charged on overstay fees."]
+        },
+        "appliesToMinimumMaximumCost": {
+          "doc": ["Whether this tax applies to the schedule's minimum or maximum charge."]
+        },
+        "taxRate": {
+          "doc": ["Percentage applied by this tax rule."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "TotalCostType": {
+      "module_doc": [
+        "Aggregates the cost of the different parts of a charging transaction.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.107."
+      ],
+      "doc": [
+        "Aggregates the cost of the different parts of a charging transaction.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.107."
+      ],
+      "fields": {
+        "currency": {
+          "doc": ["ISO 4217 code for the currency of monetary amounts."]
+        },
+        "typeOfCost": {
+          "doc": ["Whether the total is normal cost or reflects a minimum or maximum charge."]
+        },
+        "fixed": {
+          "doc": ["Fixed-fee portion of the total cost."]
+        },
+        "energy": {
+          "doc": ["Amount charged for energy."]
+        },
+        "chargingTime": {
+          "doc": ["Amount charged for time spent charging."]
+        },
+        "idleTime": {
+          "doc": ["Amount charged for idle time."]
+        },
+        "reservationTime": {
+          "doc": ["Amount charged for reservation time."]
+        },
+        "reservationFixed": {
+          "doc": ["Fixed-fee part of the reservation charge."]
+        },
+        "total": {
+          "doc": ["Combined charge for the transaction."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "TotalPriceType": {
+      "module_doc": [
+        "Total monetary amount, expressed before and after tax.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.108."
+      ],
+      "doc": [
+        "Total monetary amount, expressed before and after tax.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.108."
+      ],
+      "fields": {
+        "exclTax": {
+          "doc": ["Monetary amount before tax."]
+        },
+        "inclTax": {
+          "doc": ["Monetary amount after tax."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "TotalUsageType": {
+      "module_doc": [
+        "Accumulated energy and time measurements for a transaction.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.109."
+      ],
+      "doc": [
+        "Accumulated energy and time measurements for a transaction.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.109."
+      ],
+      "fields": {
+        "energy": {
+          "doc": ["Accumulated energy usage."]
+        },
+        "chargingTime": {
+          "doc": ["Accumulated time spent charging."]
+        },
+        "idleTime": {
+          "doc": ["Accumulated time spent idle."]
+        },
+        "reservationTime": {
+          "doc": ["Accumulated reservation time."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "TransactionEventEnumType": {
+    "default": "Started"
+  },
+  "TransactionEventRequest": {
+    "doc": ["Reports that a charging transaction has started, been updated, or ended."]
+  },
+  "TransactionEventResponse": {
+    "doc": [
+      "This contains the field definition of the TransactionEventResponse PDU sent by the",
+      "CSMS to the Charging Station in response to a TransactionEventRequest."
+    ]
+  },
+    "TransactionLimitType": {
+      "module_doc": [
+        "Thresholds for limiting a transaction by cost, delivered energy, duration, or state",
+        "of charge.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.110."
+      ],
+      "doc": [
+        "Thresholds for limiting a transaction by cost, delivered energy, duration, or state",
+        "of charge.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.110."
+      ],
+      "fields": {
+        "maxCost": {
+          "doc": ["Upper monetary limit for the tariff or transaction."]
+        },
+        "maxEnergy": {
+          "doc": ["Maximum energy that may be charged in this transaction, in Wh."]
+        },
+        "maxTime": {
+          "doc": ["Maximum permitted transaction duration in seconds."]
+        },
+        "maxSoC": {
+          "doc": ["State-of-charge limit for the transaction, as a percentage."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "TriggerMessageRequest": {
+    "doc": [
+      "This contains the field definition of the TriggerMessageRequest PDU sent by the CSMS",
+      "to the Charging Station."
+    ]
+  },
+  "TriggerMessageResponse": {
+    "doc": [
+      "This contains the field definition of the TriggerMessageResponse PDU sent by the",
+      "Charging Station to the CSMS in response to a TriggerMessageRequest."
+    ]
+  },
+  "UnlockConnectorRequest": {
+    "doc": [
+      "This contains the field definition of the UnlockConnectorRequest PDU sent by the CSMS",
+      "to the Charging Station."
+    ]
+  },
+  "UnlockConnectorResponse": {
+    "doc": [
+      "This contains the field definition of the UnlockConnectorResponse PDU sent by the",
+      "Charging Station to the CSMS in response to an UnlockConnectorRequest."
+    ]
+  },
+  "UnpublishFirmwareRequest": {
+    "doc": [
+      "This contains the field definition of the UnpublishFirmwareRequest PDU sent by the",
+      "CSMS to the Charging Station."
+    ]
+  },
+  "UnpublishFirmwareResponse": {
+    "doc": [
+      "This contains the field definition of the UnpublishFirmwareResponse PDU sent by the",
+      "Charging Station to the CSMS in response to a UnpublishFirmwareRequest."
+    ]
+  },
+    "UpdateDynamicScheduleRequest": {
+      "module_doc": [
+        "Pushes revised limits or setpoints for a dynamic charging profile.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.88."
+      ],
+      "doc": [
+        "Identifies the charging profile and supplies its updated schedule settings.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.88."
+      ],
+      "fields": {
+        "chargingProfileId": {
+          "doc": ["Identifier of the charging profile whose dynamic schedule is being updated."]
+        },
+        "scheduleUpdate": {
+          "doc": ["New limits or power setpoints for the dynamic schedule."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "UpdateDynamicScheduleResponse": {
+      "doc": [
+        "Reports whether the charging station accepted the update.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.88."
+      ],
+      "fields": {
+        "status": {
+          "doc": ["Outcome of the requested operation."]
+        },
+        "statusInfo": {
+          "doc": ["Additional details explaining the status."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "UpdateEnumType": {
+    "default": "Full"
+  },
+  "UpdateFirmwareRequest": {
+    "doc": [
+      "This contains the field definition of the UpdateFirmwareRequest PDU sent by the CSMS",
+      "to the Charging Station."
+    ]
+  },
+  "UpdateFirmwareResponse": {
+    "doc": [
+      "This contains the field definition of the UpdateFirmwareResponse PDU sent by the",
+      "Charging Station to the CSMS in response to an UpdateFirmwareRequest."
+    ]
+  },
+  "UploadLogStatusEnumType": {
+    "default": "Idle"
+  },
+    "UsePriorityChargingRequest": {
+      "module_doc": [
+        "Requests a change to priority charging for a running transaction.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.90."
+      ],
+      "doc": [
+        "Asks the station to enable or disable priority charging for the identified",
+        "transaction.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.90."
+      ],
+      "fields": {
+        "transactionId": {
+          "doc": ["Identifier of the charging transaction associated with the message."]
+        },
+        "activate": {
+          "doc": ["Set to true to request priority charging, or false to end it."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "UsePriorityChargingResponse": {
+      "doc": [
+        "Reports whether the station accepted the priority charging request.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.90."
+      ],
+      "fields": {
+        "status": {
+          "doc": ["Outcome of the requested operation."]
+        },
+        "statusInfo": {
+          "doc": ["Additional details explaining the status."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "V2XChargingParametersType": {
+      "module_doc": [
+        "EV capabilities and energy targets for bidirectional charging and discharging.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.113."
+      ],
+      "doc": [
+        "EV capabilities and energy targets for bidirectional charging and discharging.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.113."
+      ],
+      "fields": {
+        "minChargePower": {
+          "doc": [
+            "Lower power for charging, in W, based on the larger of the EV and EVSE limits. This",
+            "is the total across phases unless L2 and L3 are supplied separately, in which case it",
+            "represents L1."
+          ]
+        },
+        "minChargePower_L2": {
+          "doc": [
+            "Lower power for charging on phase L2, in W, based on the larger of the EV and EVSE",
+            "limits."
+          ]
+        },
+        "minChargePower_L3": {
+          "doc": [
+            "Lower power for charging on phase L3, in W, based on the larger of the EV and EVSE",
+            "limits."
+          ]
+        },
+        "maxChargePower": {
+          "doc": [
+            "Upper power for charging, in W, based on the smaller of the EV and EVSE limits. This",
+            "is the total across phases unless L2 and L3 are supplied separately, in which case it",
+            "represents L1."
+          ]
+        },
+        "maxChargePower_L2": {
+          "doc": [
+            "Upper power for charging on phase L2, in W, based on the smaller of the EV and EVSE",
+            "limits."
+          ]
+        },
+        "maxChargePower_L3": {
+          "doc": [
+            "Upper power for charging on phase L3, in W, based on the smaller of the EV and EVSE",
+            "limits."
+          ]
+        },
+        "minDischargePower": {
+          "doc": [
+            "Lower power for discharging, in W, based on the larger of the EV and EVSE limits.",
+            "This is the total across phases unless L2 and L3 are supplied separately, in which",
+            "case it represents L1."
+          ]
+        },
+        "minDischargePower_L2": {
+          "doc": [
+            "Lower power for discharging on phase L2, in W, based on the larger of the EV and EVSE",
+            "limits."
+          ]
+        },
+        "minDischargePower_L3": {
+          "doc": [
+            "Lower power for discharging on phase L3, in W, based on the larger of the EV and EVSE",
+            "limits."
+          ]
+        },
+        "maxDischargePower": {
+          "doc": [
+            "Upper power for discharging, in W, based on the smaller of the EV and EVSE limits.",
+            "This is the total across phases unless L2 and L3 are supplied separately, in which",
+            "case it represents L1."
+          ]
+        },
+        "maxDischargePower_L2": {
+          "doc": [
+            "Upper power for discharging on phase L2, in W, based on the smaller of the EV and",
+            "EVSE limits."
+          ]
+        },
+        "maxDischargePower_L3": {
+          "doc": [
+            "Upper power for discharging on phase L3, in W, based on the smaller of the EV and",
+            "EVSE limits."
+          ]
+        },
+        "minChargeCurrent": {
+          "doc": ["Lower current for charging, in A, based on the larger of the EV and EVSE limits."]
+        },
+        "maxChargeCurrent": {
+          "doc": ["Upper current for charging, in A, based on the smaller of the EV and EVSE limits."]
+        },
+        "minDischargeCurrent": {
+          "doc": ["Lower current for discharging, in A, based on the larger of the EV and EVSE limits."]
+        },
+        "maxDischargeCurrent": {
+          "doc": ["Upper current for discharging, in A, based on the smaller of the EV and EVSE limits."]
+        },
+        "minVoltage": {
+          "doc": ["Lower voltage the EV can operate at for energy transfer."]
+        },
+        "maxVoltage": {
+          "doc": ["Upper voltage the EV can operate at for energy transfer."]
+        },
+        "evTargetEnergyRequest": {
+          "doc": ["Energy in Wh needed to reach the EV's requested state of charge."]
+        },
+        "evMinEnergyRequest": {
+          "doc": ["Energy in Wh needed to reach the EV's minimum allowed state of charge."]
+        },
+        "evMaxEnergyRequest": {
+          "doc": ["Energy in Wh needed to reach the EV's maximum state of charge."]
+        },
+        "evMinV2XEnergyRequest": {
+          "doc": ["Energy in Wh to reach the lower cycling bound; positive if the battery is below it."]
+        },
+        "evMaxV2XEnergyRequest": {
+          "doc": [
+            "Energy in Wh to reach the upper cycling bound; negative if the battery is already",
+            "above it."
+          ]
+        },
+        "targetSoC": {
+          "doc": ["State of charge the EV wants at departure, as a percentage."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "V2XFreqWattPointType": {
+      "module_doc": [
+        "Maps one grid frequency to a charging or discharging power target.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.114."
+      ],
+      "doc": [
+        "Maps one grid frequency to a charging or discharging power target.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.114."
+      ],
+      "fields": {
+        "frequency": {
+          "doc": ["Grid frequency at this curve point, in hertz."]
+        },
+        "power": {
+          "doc": [
+            "Power for this schedule segment or curve point; positive charges and negative",
+            "discharges."
+          ]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "V2XSignalWattPointType": {
+      "module_doc": [
+        "Maps one grid balancing signal value to a charging or discharging power target.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.115."
+      ],
+      "doc": [
+        "Maps one grid balancing signal value to a charging or discharging power target.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.115."
+      ],
+      "fields": {
+        "signal": {
+          "doc": ["aFRR signal value corresponding to this point's power target."]
+        },
+        "power": {
+          "doc": [
+            "Power for this schedule segment or curve point; positive charges and negative",
+            "discharges."
+          ]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+  "VariableType": {
+    "fields": {
+      "name": {
+        "validate": true
+      },
+      "instance": {
+        "validate": true
+      }
+    }
+  },
+    "VatNumberValidationRequest": {
+      "module_doc": [
+        "Checks the VAT details associated with an EVSE so they can be used for payment or",
+        "receipt handling.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.91."
+      ],
+      "doc": [
+        "Supplies the VAT number and the EVSE for which validation is requested.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.91."
+      ],
+      "fields": {
+        "vatNumber": {
+          "doc": ["VAT registration number provided for the validation or receipt."]
+        },
+        "evseId": {
+          "doc": ["Identifier of the EVSE to which this operation applies."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "VatNumberValidationResponse": {
+      "doc": [
+        "Returns the validation result and the company address when available.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §1.91."
+      ],
+      "fields": {
+        "company": {
+          "doc": ["Company name and address associated with the validated VAT number."]
+        },
+        "statusInfo": {
+          "doc": ["Additional details explaining the status."]
+        },
+        "vatNumber": {
+          "doc": ["VAT registration number provided for the validation or receipt."]
+        },
+        "evseId": {
+          "doc": ["Identifier of the EVSE to which this operation applies."]
+        },
+        "status": {
+          "doc": ["Outcome of the requested operation."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    },
+    "VoltageParamsType": {
+      "module_doc": [
+        "Configures sustained overvoltage behavior and the power mode during cessation.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.120."
+      ],
+      "doc": [
+        "Configures sustained overvoltage behavior and the power mode during cessation.",
+        "",
+        "See OCPP 2.1 Edition 2, Part 2, §2.120."
+      ],
+      "fields": {
+        "hv10MinMeanValue": {
+          "doc": ["Voltage threshold used for ten-minute mean monitoring."]
+        },
+        "hv10MinMeanTripDelay": {
+          "doc": ["Time above the ten-minute mean voltage threshold before the EV trips."]
+        },
+        "powerDuringCessation": {
+          "doc": ["Whether active or reactive power is used during cessation."]
+        },
+        "customData": {
+          "doc": ["Vendor-specific extension data for this message or object."]
+        }
+      }
+    }
+}

@@ -303,6 +303,26 @@ mod tests {
     use rust_decimal_macros::dec;
 
     #[test]
+    fn validate_additional_id_token_as_identifier_string() {
+        use validator::Validate;
+
+        for (token, valid) in [
+            (String::new(), false),
+            ("x".to_owned(), true),
+            ("AbC_123-+@.=".to_owned(), true),
+            ("AbC/123".to_owned(), false),
+            ("x".repeat(36), true),
+            ("x".repeat(37), false),
+        ] {
+            let info = AdditionalInfoType {
+                additional_id_token: token,
+                kind: "example".into(),
+            };
+            assert_eq!(info.validate().is_ok(), valid, "{info:?}");
+        }
+    }
+
+    #[test]
     fn validate_authorize_request() {
         let test = AuthorizeRequest {
             certificate: Some("".to_string()),
@@ -323,7 +343,7 @@ mod tests {
             }]),
         };
 
-        let schema = include_str!("schemas/v2.0.1/AuthorizeRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/AuthorizeRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -364,7 +384,7 @@ mod tests {
             },
         };
 
-        let schema = include_str!("schemas/v2.0.1/AuthorizeResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/AuthorizeResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -393,7 +413,7 @@ mod tests {
                 }),
             },
         };
-        let schema = include_str!("schemas/v2.0.1/BootNotificationRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/BootNotificationRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -419,7 +439,7 @@ mod tests {
             }),
         };
 
-        let schema = include_str!("schemas/v2.0.1/BootNotificationResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/BootNotificationResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -436,7 +456,7 @@ mod tests {
     #[test]
     fn validate_cancel_reservation_request() {
         let test = CancelReservationRequest { reservation_id: 0 };
-        let schema = include_str!("schemas/v2.0.1/CancelReservationRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/CancelReservationRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -460,7 +480,7 @@ mod tests {
             }),
         };
 
-        let schema = include_str!("schemas/v2.0.1/CancelReservationResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/CancelReservationResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -480,7 +500,7 @@ mod tests {
             certificate_chain: "certificate_chain".to_string(),
             certificate_type: Some(CertificateSigningUseEnumType::ChargingStationCertificate),
         };
-        let schema = include_str!("schemas/v2.0.1/CertificateSignedRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/CertificateSignedRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -504,7 +524,7 @@ mod tests {
             }),
         };
 
-        let schema = include_str!("schemas/v2.0.1/CertificateSignedResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/CertificateSignedResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -527,7 +547,7 @@ mod tests {
                 connector_id: Some(1),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/ChangeAvailabilityRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/ChangeAvailabilityRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -551,7 +571,7 @@ mod tests {
             }),
         };
 
-        let schema = include_str!("schemas/v2.0.1/ChangeAvailabilityResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/ChangeAvailabilityResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -568,7 +588,7 @@ mod tests {
     #[test]
     fn validate_clear_cache_request() {
         let test = ClearCacheRequest {};
-        let schema = include_str!("schemas/v2.0.1/ClearCacheRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/ClearCacheRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -592,7 +612,7 @@ mod tests {
             }),
         };
 
-        let schema = include_str!("schemas/v2.0.1/ClearCacheResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/ClearCacheResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -618,7 +638,7 @@ mod tests {
                 stack_level: Some(1),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/ClearChargingProfileRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/ClearChargingProfileRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -642,7 +662,7 @@ mod tests {
             }),
         };
 
-        let schema = include_str!("schemas/v2.0.1/ClearChargingProfileResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/ClearChargingProfileResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -659,7 +679,7 @@ mod tests {
     #[test]
     fn validate_clear_display_message_request() {
         let test = ClearDisplayMessageRequest { id: 0 };
-        let schema = include_str!("schemas/v2.0.1/ClearDisplayMessageRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/ClearDisplayMessageRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -683,7 +703,7 @@ mod tests {
             }),
         };
 
-        let schema = include_str!("schemas/v2.0.1/ClearDisplayMessageResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/ClearDisplayMessageResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -703,7 +723,7 @@ mod tests {
             charging_limit_source: ChargingLimitSourceEnumType::EMS,
             evse_id: Some(1),
         };
-        let schema = include_str!("schemas/v2.0.1/ClearedChargingLimitRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/ClearedChargingLimitRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -721,7 +741,7 @@ mod tests {
     fn validate_cleared_charging_limit_response() {
         let test = ClearedChargingLimitResponse {};
 
-        let schema = include_str!("schemas/v2.0.1/ClearedChargingLimitResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/ClearedChargingLimitResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -738,7 +758,7 @@ mod tests {
     #[test]
     fn validate_clear_variable_monitoring_request() {
         let test = ClearVariableMonitoringRequest { id: vec![0] };
-        let schema = include_str!("schemas/v2.0.1/ClearVariableMonitoringRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/ClearVariableMonitoringRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -764,7 +784,7 @@ mod tests {
                 }),
             }],
         };
-        let schema = include_str!("schemas/v2.0.1/ClearVariableMonitoringResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/ClearVariableMonitoringResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -784,7 +804,7 @@ mod tests {
             total_cost: dec!(0.0),
             transaction_id: "".to_string(),
         };
-        let schema = include_str!("schemas/v2.0.1/CostUpdatedRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/CostUpdatedRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -800,7 +820,7 @@ mod tests {
     #[test]
     fn validate_cost_updated_response() {
         let test = CostUpdatedResponse {};
-        let schema = include_str!("schemas/v2.0.1/CostUpdatedResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/CostUpdatedResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -835,7 +855,7 @@ mod tests {
                 serial_number: "serial_number".to_string(),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/CustomerInformationRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/CustomerInformationRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -857,7 +877,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/CustomerInformationResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/CustomerInformationResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -877,7 +897,7 @@ mod tests {
             data: None,
             vendor_id: "vendor_id".to_string(),
         };
-        let schema = include_str!("schemas/v2.0.1/DataTransferRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/DataTransferRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -894,10 +914,10 @@ mod tests {
     fn validate_data_transfer_request() {
         let test = DataTransferRequest {
             message_id: Some("message_id".to_string()),
-            data: Some("data".to_string()),
+            data: Some(serde_json::json!({"nested": [1, true]})),
             vendor_id: "vendor_id".to_string(),
         };
-        let schema = include_str!("schemas/v2.0.1/DataTransferRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/DataTransferRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -920,7 +940,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/DataTransferResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/DataTransferResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -943,7 +963,7 @@ mod tests {
                 serial_number: "".to_string(),
             },
         };
-        let schema = include_str!("schemas/v2.0.1/DeleteCertificateRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/DeleteCertificateRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -965,7 +985,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/DeleteCertificateResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/DeleteCertificateResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -984,7 +1004,7 @@ mod tests {
             status: FirmwareStatusEnumType::Downloaded,
             request_id: Some(1),
         };
-        let schema = include_str!("schemas/v2.0.1/FirmwareStatusNotificationRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/FirmwareStatusNotificationRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1000,7 +1020,7 @@ mod tests {
     #[test]
     fn validate_firmware_status_notification_response() {
         let test = FirmwareStatusNotificationResponse {};
-        let schema = include_str!("schemas/v2.0.1/FirmwareStatusNotificationResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/FirmwareStatusNotificationResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1020,7 +1040,7 @@ mod tests {
             action: CertificateActionEnumType::Install,
             exi_request: "".to_string(),
         };
-        let schema = include_str!("schemas/v2.0.1/Get15118EVCertificateRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/Get15118EVCertificateRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1043,7 +1063,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/Get15118EVCertificateResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/Get15118EVCertificateResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1062,7 +1082,7 @@ mod tests {
             request_id: 0,
             report_base: ReportBaseEnumType::ConfigurationInventory,
         };
-        let schema = include_str!("schemas/v2.0.1/GetBaseReportRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetBaseReportRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1084,7 +1104,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/GetBaseReportResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetBaseReportResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1108,7 +1128,7 @@ mod tests {
                 responder_url: "".to_string(),
             },
         };
-        let schema = include_str!("schemas/v2.0.1/GetCertificateStatusRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetCertificateStatusRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1131,7 +1151,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/GetCertificateStatusResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetCertificateStatusResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1158,7 +1178,7 @@ mod tests {
                 charging_limit_source: Some(vec![ChargingLimitSourceEnumType::CSO]),
             },
         };
-        let schema = include_str!("schemas/v2.0.1/GetChargingProfilesRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetChargingProfilesRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1180,7 +1200,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/GetChargingProfilesResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetChargingProfilesResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1200,7 +1220,7 @@ mod tests {
             charging_rate_unit: Some(ChargingRateUnitEnumType::W),
             evse_id: 0,
         };
-        let schema = include_str!("schemas/v2.0.1/GetCompositeScheduleRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetCompositeScheduleRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1234,7 +1254,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/GetCompositeScheduleResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetCompositeScheduleResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1255,7 +1275,7 @@ mod tests {
             priority: Some(MessagePriorityEnumType::AlwaysFront),
             state: Some(MessageStateEnumType::Charging),
         };
-        let schema = include_str!("schemas/v2.0.1/GetDisplayMessagesRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetDisplayMessagesRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1277,7 +1297,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/GetDisplayMessagesResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetDisplayMessagesResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1295,7 +1315,7 @@ mod tests {
         let test = GetInstalledCertificateIdsRequest {
             certificate_type: Some(vec![GetCertificateIdUseEnumType::CSMSRootCertificate]),
         };
-        let schema = include_str!("schemas/v2.0.1/GetInstalledCertificateIdsRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetInstalledCertificateIdsRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1332,7 +1352,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/GetInstalledCertificateIdsResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetInstalledCertificateIdsResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1348,7 +1368,7 @@ mod tests {
     #[test]
     fn validate_get_local_list_version_request() {
         let test = GetLocalListVersionRequest {};
-        let schema = include_str!("schemas/v2.0.1/GetLocalListVersionRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetLocalListVersionRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1364,7 +1384,7 @@ mod tests {
     #[test]
     fn validate_get_local_list_version_response() {
         let test = GetLocalListVersionResponse { version_number: 0 };
-        let schema = include_str!("schemas/v2.0.1/GetLocalListVersionResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetLocalListVersionResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1390,7 +1410,7 @@ mod tests {
                 latest_timestamp: Some(Utc::now()),
             },
         };
-        let schema = include_str!("schemas/v2.0.1/GetLogRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetLogRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1413,7 +1433,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/GetLogResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetLogResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1446,7 +1466,7 @@ mod tests {
                 }),
             }]),
         };
-        let schema = include_str!("schemas/v2.0.1/GetMonitoringReportRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetMonitoringReportRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1468,7 +1488,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/GetMonitoringReportResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetMonitoringReportResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1481,6 +1501,20 @@ mod tests {
         }
         assert!(compiled.is_valid(&instance));
     }
+    #[test]
+    fn validate_get_report_component_criteria_length() {
+        use validator::Validate;
+
+        for (size, valid) in [(0, false), (1, true), (4, true), (5, false)] {
+            let request = GetReportRequest {
+                component_criteria: Some(vec![ComponentCriterionEnumType::Active; size]),
+                ..Default::default()
+            };
+            assert_eq!(request.validate().is_ok(), valid, "criteria length {size}");
+        }
+        assert!(GetReportRequest::default().validate().is_ok());
+    }
+
     #[test]
     fn validate_get_report_request() {
         let test = GetReportRequest {
@@ -1501,7 +1535,7 @@ mod tests {
                 }),
             }]),
         };
-        let schema = include_str!("schemas/v2.0.1/GetReportRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetReportRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1523,7 +1557,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/GetReportResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetReportResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1541,7 +1575,7 @@ mod tests {
         let test = GetTransactionStatusRequest {
             transaction_id: Some("transaction_id".to_string()),
         };
-        let schema = include_str!("schemas/v2.0.1/GetTransactionStatusRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetTransactionStatusRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1560,7 +1594,7 @@ mod tests {
             ongoing_indicator: Some(true),
             messages_in_queue: false,
         };
-        let schema = include_str!("schemas/v2.0.1/GetTransactionStatusResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetTransactionStatusResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1592,7 +1626,7 @@ mod tests {
                 },
             }],
         };
-        let schema = include_str!("schemas/v2.0.1/GetVariablesRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetVariablesRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1630,7 +1664,7 @@ mod tests {
                 }),
             }],
         };
-        let schema = include_str!("schemas/v2.0.1/GetVariablesResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/GetVariablesResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1646,7 +1680,7 @@ mod tests {
     #[test]
     fn validate_heartbeat_request() {
         let test = HeartbeatRequest {};
-        let schema = include_str!("schemas/v2.0.1/HeartbeatRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/HeartbeatRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1664,7 +1698,7 @@ mod tests {
         let test = HeartbeatResponse {
             current_time: Utc::now(),
         };
-        let schema = include_str!("schemas/v2.0.1/HeartbeatResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/HeartbeatResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1683,7 +1717,7 @@ mod tests {
             certificate_type: InstallCertificateUseEnumType::V2GRootCertificate,
             certificate: "".to_string(),
         };
-        let schema = include_str!("schemas/v2.0.1/InstallCertificateRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/InstallCertificateRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1705,7 +1739,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/InstallCertificateResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/InstallCertificateResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1724,7 +1758,7 @@ mod tests {
             status: UploadLogStatusEnumType::BadMessage,
             request_id: Some(1),
         };
-        let schema = include_str!("schemas/v2.0.1/LogStatusNotificationRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/LogStatusNotificationRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1740,7 +1774,7 @@ mod tests {
     #[test]
     fn validate_log_status_notification_response() {
         let test = LogStatusNotificationResponse {};
-        let schema = include_str!("schemas/v2.0.1/LogStatusNotificationResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/LogStatusNotificationResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1778,7 +1812,7 @@ mod tests {
                 }],
             }],
         };
-        let schema = include_str!("schemas/v2.0.1/MeterValuesRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/MeterValuesRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1794,7 +1828,7 @@ mod tests {
     #[test]
     fn validate_meter_values_response() {
         let test = MeterValuesResponse {};
-        let schema = include_str!("schemas/v2.0.1/MeterValuesResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/MeterValuesResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1828,17 +1862,17 @@ mod tests {
                     phase_to_use: Some(0),
                 }],
                 sales_tariff: Some(SalesTariffType {
-                    id: Some(0),
+                    id: 0,
                     sales_tariff_description: Some("sales_tariff_description".to_string()),
                     num_e_price_levels: Some(0),
                     sales_tariff_entry: vec![SalesTariffEntryType {
                         e_price_level: Some(0),
                         relative_time_interval: RelativeTimeIntervalType {
                             start: 0,
-                            duration: 0,
+                            duration: Some(0),
                         },
                         consumption_cost: Some(vec![ConsumptionCostType {
-                            start_value: 0,
+                            start_value: dec!(0.125),
                             cost: vec![CostType {
                                 cost_kind: CostKindEnumType::CarbonDioxideEmission,
                                 amount: 0,
@@ -1849,7 +1883,7 @@ mod tests {
                 }),
             }]),
         };
-        let schema = include_str!("schemas/v2.0.1/NotifyChargingLimitRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/NotifyChargingLimitRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1865,7 +1899,7 @@ mod tests {
     #[test]
     fn validate_notify_charging_limit_response() {
         let test = NotifyChargingLimitResponse {};
-        let schema = include_str!("schemas/v2.0.1/NotifyChargingLimitResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/NotifyChargingLimitResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1887,7 +1921,7 @@ mod tests {
             generated_at: Utc::now(),
             request_id: 0,
         };
-        let schema = include_str!("schemas/v2.0.1/NotifyCustomerInformationRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/NotifyCustomerInformationRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1903,7 +1937,7 @@ mod tests {
     #[test]
     fn validate_notify_customer_information_response() {
         let test = NotifyCustomerInformationResponse {};
-        let schema = include_str!("schemas/v2.0.1/NotifyCustomerInformationResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/NotifyCustomerInformationResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1943,7 +1977,7 @@ mod tests {
                 }),
             }]),
         };
-        let schema = include_str!("schemas/v2.0.1/NotifyDisplayMessagesRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/NotifyDisplayMessagesRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1959,7 +1993,7 @@ mod tests {
     #[test]
     fn validate_notify_display_messages_response() {
         let test = NotifyDisplayMessagesResponse {};
-        let schema = include_str!("schemas/v2.0.1/NotifyDisplayMessagesResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/NotifyDisplayMessagesResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -1998,7 +2032,7 @@ mod tests {
                 }),
             },
         };
-        let schema = include_str!("schemas/v2.0.1/NotifyEVChargingNeedsRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/NotifyEVChargingNeedsRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2020,7 +2054,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/NotifyEVChargingNeedsResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/NotifyEVChargingNeedsResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2051,17 +2085,17 @@ mod tests {
                     phase_to_use: Some(0),
                 }],
                 sales_tariff: Some(SalesTariffType {
-                    id: Some(0),
+                    id: 0,
                     sales_tariff_description: Some("sales_tariff_description".to_string()),
                     num_e_price_levels: Some(0),
                     sales_tariff_entry: vec![SalesTariffEntryType {
                         e_price_level: Some(0),
                         relative_time_interval: RelativeTimeIntervalType {
                             start: 0,
-                            duration: 0,
+                            duration: Some(0),
                         },
                         consumption_cost: Some(vec![ConsumptionCostType {
-                            start_value: 0,
+                            start_value: dec!(0.125),
                             cost: vec![CostType {
                                 cost_kind: CostKindEnumType::CarbonDioxideEmission,
                                 amount: 0,
@@ -2072,7 +2106,7 @@ mod tests {
                 }),
             },
         };
-        let schema = include_str!("schemas/v2.0.1/NotifyEVChargingScheduleRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/NotifyEVChargingScheduleRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2094,7 +2128,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/NotifyEVChargingScheduleResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/NotifyEVChargingScheduleResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2139,7 +2173,7 @@ mod tests {
                 },
             }],
         };
-        let schema = include_str!("schemas/v2.0.1/NotifyEventRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/NotifyEventRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2155,7 +2189,7 @@ mod tests {
     #[test]
     fn validate_notify_event_response() {
         let test = NotifyEventResponse {};
-        let schema = include_str!("schemas/v2.0.1/NotifyEventResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/NotifyEventResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2197,7 +2231,7 @@ mod tests {
                 }],
             }]),
         };
-        let schema = include_str!("schemas/v2.0.1/NotifyMonitoringReportRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/NotifyMonitoringReportRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2213,7 +2247,7 @@ mod tests {
     #[test]
     fn validate_notify_monitoring_report_response() {
         let test = NotifyMonitoringReportResponse {};
-        let schema = include_str!("schemas/v2.0.1/NotifyMonitoringReportResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/NotifyMonitoringReportResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2320,7 +2354,7 @@ mod tests {
         let request: NotifyReportRequest = serde_json::from_str(json).unwrap();
         assert_eq!(request.request_id, 1);
 
-        let schema = include_str!("schemas/v2.0.1/NotifyReportRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/NotifyReportRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::from_str(json).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2370,7 +2404,7 @@ mod tests {
                 }),
             }]),
         };
-        let schema = include_str!("schemas/v2.0.1/NotifyReportRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/NotifyReportRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2386,7 +2420,7 @@ mod tests {
     #[test]
     fn validate_notify_report_response() {
         let test = NotifyReportResponse {};
-        let schema = include_str!("schemas/v2.0.1/NotifyReportResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/NotifyReportResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2408,7 +2442,7 @@ mod tests {
             request_id: 0,
             retry_interval: Some(0),
         };
-        let schema = include_str!("schemas/v2.0.1/PublishFirmwareRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/PublishFirmwareRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2430,7 +2464,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/PublishFirmwareResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/PublishFirmwareResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2450,7 +2484,8 @@ mod tests {
             location: Some(vec!["location".to_string()]),
             request_id: Some(1),
         };
-        let schema = include_str!("schemas/v2.0.1/PublishFirmwareStatusNotificationRequest.json");
+        let schema =
+            include_str!("../../schemas/v2_0_1/PublishFirmwareStatusNotificationRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2466,7 +2501,8 @@ mod tests {
     #[test]
     fn validate_publish_firmware_status_notification_response() {
         let test = PublishFirmwareStatusNotificationResponse {};
-        let schema = include_str!("schemas/v2.0.1/PublishFirmwareStatusNotificationResponse.json");
+        let schema =
+            include_str!("../../schemas/v2_0_1/PublishFirmwareStatusNotificationResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2509,17 +2545,17 @@ mod tests {
                         phase_to_use: Some(4),
                     }],
                     sales_tariff: Some(SalesTariffType {
-                        id: Some(1),
+                        id: 1,
                         sales_tariff_description: Some("sales_tariff_description".to_string()),
                         num_e_price_levels: Some(1),
                         sales_tariff_entry: vec![SalesTariffEntryType {
                             e_price_level: Some(1),
                             relative_time_interval: RelativeTimeIntervalType {
                                 start: 1,
-                                duration: 100,
+                                duration: Some(100),
                             },
                             consumption_cost: Some(vec![ConsumptionCostType {
-                                start_value: 0,
+                                start_value: dec!(0.125),
                                 cost: vec![CostType {
                                     cost_kind: CostKindEnumType::CarbonDioxideEmission,
                                     amount: 0,
@@ -2531,7 +2567,7 @@ mod tests {
                 }],
             }],
         };
-        let schema = include_str!("schemas/v2.0.1/ReportChargingProfilesRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/ReportChargingProfilesRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2547,7 +2583,7 @@ mod tests {
     #[test]
     fn validate_report_charging_profiles_response() {
         let test = ReportChargingProfilesResponse {};
-        let schema = include_str!("schemas/v2.0.1/ReportChargingProfilesResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/ReportChargingProfilesResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2596,17 +2632,17 @@ mod tests {
                         phase_to_use: Some(1),
                     }],
                     sales_tariff: Some(SalesTariffType {
-                        id: Some(1),
+                        id: 1,
                         sales_tariff_description: Some("".to_string()),
                         num_e_price_levels: Some(2),
                         sales_tariff_entry: vec![SalesTariffEntryType {
                             e_price_level: Some(1),
                             relative_time_interval: RelativeTimeIntervalType {
                                 start: 0,
-                                duration: 0,
+                                duration: Some(0),
                             },
                             consumption_cost: Some(vec![ConsumptionCostType {
-                                start_value: 0,
+                                start_value: dec!(0.125),
                                 cost: vec![CostType {
                                     cost_kind: CostKindEnumType::CarbonDioxideEmission,
                                     amount: 0,
@@ -2626,7 +2662,7 @@ mod tests {
                 }]),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/RequestStartTransactionRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/RequestStartTransactionRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2649,7 +2685,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/RequestStartTransactionResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/RequestStartTransactionResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2667,7 +2703,7 @@ mod tests {
         let test = RequestStopTransactionRequest {
             transaction_id: "".to_string(),
         };
-        let schema = include_str!("schemas/v2.0.1/RequestStopTransactionRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/RequestStopTransactionRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2689,7 +2725,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/RequestStopTransactionResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/RequestStopTransactionResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2708,7 +2744,7 @@ mod tests {
             reservation_id: 0,
             reservation_update_status: ReservationUpdateStatusEnumType::Expired,
         };
-        let schema = include_str!("schemas/v2.0.1/ReservationStatusUpdateRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/ReservationStatusUpdateRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2724,7 +2760,7 @@ mod tests {
     #[test]
     fn validate_reservation_status_update_response() {
         let test = ReservationStatusUpdateResponse {};
-        let schema = include_str!("schemas/v2.0.1/ReservationStatusUpdateResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/ReservationStatusUpdateResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2761,7 +2797,7 @@ mod tests {
                 }]),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/ReserveNowRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/ReserveNowRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2783,7 +2819,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/ReserveNowResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/ReserveNowResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2802,7 +2838,7 @@ mod tests {
             request_type: ResetEnumType::Immediate,
             evse_id: Some(0),
         };
-        let schema = include_str!("schemas/v2.0.1/ResetRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/ResetRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2824,7 +2860,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/ResetResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/ResetResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2844,7 +2880,7 @@ mod tests {
             timestamp: Utc::now(),
             tech_info: Some("".to_string()),
         };
-        let schema = include_str!("schemas/v2.0.1/SecurityEventNotificationRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/SecurityEventNotificationRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2860,7 +2896,7 @@ mod tests {
     #[test]
     fn validate_security_event_notification_response() {
         let test = SecurityEventNotificationResponse {};
-        let schema = include_str!("schemas/v2.0.1/SecurityEventNotificationResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/SecurityEventNotificationResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2910,7 +2946,7 @@ mod tests {
                 },
             }]),
         };
-        let schema = include_str!("schemas/v2.0.1/SendLocalListRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/SendLocalListRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2932,7 +2968,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/SendLocalListResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/SendLocalListResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -2972,17 +3008,17 @@ mod tests {
                         phase_to_use: Some(0),
                     }],
                     sales_tariff: Some(SalesTariffType {
-                        id: Some(0),
+                        id: 0,
                         sales_tariff_description: Some("".to_string()),
                         num_e_price_levels: Some(0),
                         sales_tariff_entry: vec![SalesTariffEntryType {
                             e_price_level: Some(0),
                             relative_time_interval: RelativeTimeIntervalType {
                                 start: 0,
-                                duration: 0,
+                                duration: Some(0),
                             },
                             consumption_cost: Some(vec![ConsumptionCostType {
-                                start_value: 0,
+                                start_value: dec!(0.125),
                                 cost: vec![CostType {
                                     cost_kind: CostKindEnumType::CarbonDioxideEmission,
                                     amount: 0,
@@ -2994,7 +3030,7 @@ mod tests {
                 }],
             },
         };
-        let schema = include_str!("schemas/v2.0.1/SetChargingProfileRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/SetChargingProfileRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3016,7 +3052,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/SetChargingProfileResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/SetChargingProfileResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3054,7 +3090,7 @@ mod tests {
                 }),
             },
         };
-        let schema = include_str!("schemas/v2.0.1/SetDisplayMessageRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/SetDisplayMessageRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3076,7 +3112,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/SetDisplayMessageResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/SetDisplayMessageResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3094,7 +3130,7 @@ mod tests {
         let test = SetMonitoringBaseRequest {
             monitoring_base: MonitoringBaseEnumType::All,
         };
-        let schema = include_str!("schemas/v2.0.1/SetMonitoringBaseRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/SetMonitoringBaseRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3116,7 +3152,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/SetMonitoringBaseResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/SetMonitoringBaseResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3132,7 +3168,7 @@ mod tests {
     #[test]
     fn validate_set_monitoring_level_request() {
         let test = SetMonitoringLevelRequest { severity: 0 };
-        let schema = include_str!("schemas/v2.0.1/SetMonitoringLevelRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/SetMonitoringLevelRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3154,7 +3190,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/SetMonitoringLevelResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/SetMonitoringLevelResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3197,7 +3233,7 @@ mod tests {
                 }),
             },
         };
-        let schema = include_str!("schemas/v2.0.1/SetNetworkProfileRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/SetNetworkProfileRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3219,7 +3255,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/SetNetworkProfileResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/SetNetworkProfileResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3255,7 +3291,7 @@ mod tests {
                 },
             }],
         };
-        let schema = include_str!("schemas/v2.0.1/SetVariableMonitoringRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/SetVariableMonitoringRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3294,7 +3330,7 @@ mod tests {
                 }),
             }],
         };
-        let schema = include_str!("schemas/v2.0.1/SetVariableMonitoringResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/SetVariableMonitoringResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3327,7 +3363,7 @@ mod tests {
                 },
             }],
         };
-        let schema = include_str!("schemas/v2.0.1/SetVariablesRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/SetVariablesRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3364,7 +3400,7 @@ mod tests {
                 }),
             }],
         };
-        let schema = include_str!("schemas/v2.0.1/SetVariablesResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/SetVariablesResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3383,7 +3419,7 @@ mod tests {
             csr: "".to_string(),
             certificate_type: Some(CertificateSigningUseEnumType::ChargingStationCertificate),
         };
-        let schema = include_str!("schemas/v2.0.1/SignCertificateRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/SignCertificateRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3405,7 +3441,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/SignCertificateResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/SignCertificateResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3426,7 +3462,7 @@ mod tests {
             evse_id: 0,
             connector_id: 0,
         };
-        let schema = include_str!("schemas/v2.0.1/StatusNotificationRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/StatusNotificationRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3442,7 +3478,7 @@ mod tests {
     #[test]
     fn validate_status_notification_response() {
         let test = StatusNotificationResponse {};
-        let schema = include_str!("schemas/v2.0.1/StatusNotificationResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/StatusNotificationResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3506,7 +3542,7 @@ mod tests {
                 }],
             }]),
         };
-        let schema = include_str!("schemas/v2.0.1/TransactionEventRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/TransactionEventRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3551,7 +3587,7 @@ mod tests {
                 content: "content".to_string(),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/TransactionEventResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/TransactionEventResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3573,7 +3609,7 @@ mod tests {
                 connector_id: Some(0),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/TriggerMessageRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/TriggerMessageRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3595,7 +3631,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/TriggerMessageResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/TriggerMessageResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3614,7 +3650,7 @@ mod tests {
             evse_id: 0,
             connector_id: 0,
         };
-        let schema = include_str!("schemas/v2.0.1/UnlockConnectorRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/UnlockConnectorRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3636,7 +3672,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/UnlockConnectorResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/UnlockConnectorResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3654,7 +3690,7 @@ mod tests {
         let test = UnpublishFirmwareRequest {
             checksum: "".to_string(),
         };
-        let schema = include_str!("schemas/v2.0.1/UnpublishFirmwareRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/UnpublishFirmwareRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3672,7 +3708,7 @@ mod tests {
         let test = UnpublishFirmwareResponse {
             status: UnpublishFirmwareStatusEnumType::DownloadOngoing,
         };
-        let schema = include_str!("schemas/v2.0.1/UnpublishFirmwareResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/UnpublishFirmwareResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3699,7 +3735,7 @@ mod tests {
                 signature: Some("signature".to_string()),
             },
         };
-        let schema = include_str!("schemas/v2.0.1/UpdateFirmwareRequest.json");
+        let schema = include_str!("../../schemas/v2_0_1/UpdateFirmwareRequest.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
@@ -3721,7 +3757,7 @@ mod tests {
                 additional_info: Some("".to_string()),
             }),
         };
-        let schema = include_str!("schemas/v2.0.1/UpdateFirmwareResponse.json");
+        let schema = include_str!("../../schemas/v2_0_1/UpdateFirmwareResponse.json");
         let schema = serde_json::from_str(schema).unwrap();
         let instance = serde_json::to_value(test).unwrap();
         let compiled = Validator::new(&schema).expect("A valid schema");
