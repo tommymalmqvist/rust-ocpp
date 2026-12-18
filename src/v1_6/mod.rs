@@ -4,6 +4,8 @@
 //!
 //!
 
+mod configuration_keys;
+
 /// message types
 pub mod messages;
 

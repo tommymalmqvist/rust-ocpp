@@ -1,3 +1,4 @@
 # tests
 
-`schema_validation`: uses jsonschema files to validate the implementations
+`schema_validation`: validates the implementations against the JSON schemas in
+`src/schemas`.
